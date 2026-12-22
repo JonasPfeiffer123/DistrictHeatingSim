@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-22
+
+DistrictHeatingSim is now MIT-licensed, with PySide6 instead of PyQt6. Heat demand profiles are corrected
+(pyslpheat 0.8, `P_max`), and the Windows program reads GeoJSON files and calculates detailed network time
+series again.
+
+### Upgrading from 2.1.0
+- Reinstall the dependencies (`pip install -e .`): PySide6, pandapipes 0.19.0, pyslpheat v0.8.0,
+  thermal-energy-storage-1d v2.2.0.
+- Saved projects load unchanged. Recalculate the building heat demands to get the corrected profiles, then
+  the network, time series and generators.
+- Check `P_max` in your building tables: it used to have no effect and now sets the design heat load.
+
 ### License
 - **DistrictHeatingSim is now licensed under the MIT License** (was GPL-3.0). Possible since the GUI uses
   PySide6 (LGPL-3.0) instead of PyQt6. Releases up to and including 2.1.0 stay under the GPL-3.0.
@@ -46,7 +59,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   are unchanged (Görlitz, static and sliding supply temperature, 48–72 h in winter and summer: same
   pipe sizes, KPIs and pump results identical). New: pandapipes warns when the water temperature at a
   junction exceeds the boiling point.
-
 - The GUI uses PySide6 instead of PyQt6 (BACKLOG I1). Reinstall with `pip install -e .`; the packages
   `PyQt6` and `PyQt6-WebEngine` are no longer needed and can be uninstalled.
 
