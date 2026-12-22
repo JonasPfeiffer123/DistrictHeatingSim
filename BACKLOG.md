@@ -1706,7 +1706,8 @@ sizing unchanged (same 68 ISOPLUS types). **Done:**
   installed), so it pays off from a few weeks on: 2 weeks / 2 workers 22.2 → 19.9 s; 8 weeks /
   4 workers 94–149 s → 50–59 s (≈ 1.6–2.6×; timings on the dev laptop vary strongly). Pinned by
   `tests/test_net_simulation.py::TestSplitTimeRange` + `TestParallelTimeSeries` (slow, real worker
-  processes, heat results equal to sequential). *Not verified in the frozen exe yet.*
+  processes, heat results equal to sequential). Runs in the
+  frozen release exe (checked 2026-12-22).
 - **pandapipes 0.17 (2026-11-16): time series ~40 % slower.** Görlitz, 168 h, numba on:
   17 → 24 s. Same 243 pipeflow calls and 4020 linear solves as 0.14, so the extra time is
   per-iteration overhead of the restructured solver (`pf/system_index.py` `_check_conflict` /
@@ -2480,7 +2481,7 @@ the fonts at the display DPI and cuts labels off. **Seen in the screenshots, not
 a light background); the plant schematic draws "Speicher 1" over the "Vorlauf" label.
 
 ## I. Planned (2026-12-22)
-### I1. PyQt6 → PySide6 (steps 1–3 done 2026-12-22; prerequisite for a license other than the GPL)
+### I1. PyQt6 → PySide6 (steps 1–4 done 2026-12-22; prerequisite for a license other than the GPL)
 PyQt6 and PyQt6-WebEngine are the only GPL runtime dependencies; PySide6 is available under the LGPL-3.0.
 The app uses QtCore, QtGui, QtWidgets, QtWebChannel, QtWebEngineCore and QtWebEngineWidgets, none of
 which is GPL-only.
@@ -2520,9 +2521,12 @@ exception, on a copy of the Zittau project.
 3. **Done.** Switch: imports and signal names in `src` (49 files) and `tests` (20), the moved import,
    `pyproject.toml` (`PySide6` instead of the two PyQt6 packages), `PYTEST_QT_API` in `conftest.py`,
    the CI comments, README.
-4. PyInstaller: `EXCLUDES` in `spec_common.py` (exclude `PyQt6`, no longer `PySide6`), check the
-   Qt translations and `QtWebEngineProcess`, keep GPL-only Qt modules (Charts, Data Visualization,
-   Graphs, Virtual Keyboard) out of the bundle; update the build guide. Not tried yet.
+4. **Done.** PyInstaller: only the 19 Qt libraries the app needs are bundled (`QT_LIBRARIES` in
+   `spec_common.py`), so no GPL-only module; build guide updated. Two bugs of the exe found and fixed:
+   missing compiled modules of pyogrio/rasterio (GeoJSON unreadable), and no stdout/stderr without a
+   console (every detailed time series failed). Checked inside the release exe, started without a
+   console: all bundled app modules import, sequential and parallel time series, e2e P0 and P1
+   (load profiles, hydraulics, energy, outdated).
 5. Acceptance: full tests on Windows and Linux CI, e2e scenarios, and by hand in the exe: map
    (draw, edit, save, pick coordinates), pipe click in the network plot, cancelling running
    calculations, closing the app, German dialogs, dark theme.
