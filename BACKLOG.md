@@ -2480,7 +2480,7 @@ the fonts at the display DPI and cuts labels off. **Seen in the screenshots, not
 a light background); the plant schematic draws "Speicher 1" over the "Vorlauf" label.
 
 ## I. Planned (2026-12-22)
-### I1. PyQt6 → PySide6 (steps 1–5 done 2026-12-22; prerequisite for a license other than the GPL)
+### I1. PyQt6 → PySide6 (done 2026-12-22, with the change from the GPL-3.0 to MIT)
 PyQt6 and PyQt6-WebEngine are the only GPL runtime dependencies; PySide6 is available under the LGPL-3.0.
 The app uses QtCore, QtGui, QtWidgets, QtWebChannel, QtWebEngineCore and QtWebEngineWidgets, none of
 which is GPL-only.
@@ -2529,8 +2529,9 @@ exception, on a copy of the Zittau project.
 5. **Done** (Jonas tested by hand). Acceptance: full tests on Windows and Linux CI, e2e scenarios, and by hand in the exe: map
    (draw, edit, save, pick coordinates), pipe click in the network plot, cancelling running
    calculations, closing the app, German dialogs, dark theme.
-6. License change as a separate commit and release: `LICENSE`, `pyproject.toml` (license, classifier),
-   README, `docs/`, license texts of Qt/PySide6 in the exe. Released versions stay under the GPL.
+6. **Done.** License change: `LICENSE`, `pyproject.toml`, README, docs, `THIRD_PARTY_NOTICES.md`,
+   `licenses/` (LGPL-3.0, GPL-3.0); `build_common.collect_licenses()` puts the license texts of all bundled
+   packages next to the exe. Released versions stay under the GPL.
 
 License: MIT (Jonas, 2026-12-22). `leaflet/qwebchannel.js` (Qt, LGPL-3.0 option) stays a separate file
 under its own license; name it in the third-party notices. The four old

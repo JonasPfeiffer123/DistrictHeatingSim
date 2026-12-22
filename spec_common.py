@@ -14,8 +14,9 @@ from PyInstaller.utils.hooks import collect_data_files, collect_submodules, copy
 # Entry script (OS-agnostic; the build is Windows-only but keep the separator portable).
 ENTRY_SCRIPT = os.path.join("src", "districtheatingsim", "DistrictHeatingSim.py")
 
-# Toolkits we never want pulled in.
-EXCLUDES = ["PyQt5", "PyQt6", "PySide2", "tkinter"]
+# Toolkits we never want pulled in, and development tools that only the test modules of numpy, geopandas
+# and others import. PyInstaller itself is GPL-2.0 (its exception covers the bootloader and hooks only).
+EXCLUDES = ["PyQt5", "PyQt6", "PySide2", "tkinter", "PyInstaller", "pytest", "_pytest", "sphinx", "docutils"]
 
 # Qt libraries the app needs: what its six Qt modules, the WebEngine process and the plugins link to.
 # PyInstaller's QML hook adds the whole QML module tree with libraries that are only available under
@@ -123,7 +124,7 @@ HIDDENIMPORTS = [
 # crashed with "No module named 'numpy._core._exceptions'". Force the full numpy
 # submodule tree in. (A newer PyInstaller + pyinstaller-hooks-contrib would also fix
 # this via its updated numpy hook.)
-HIDDENIMPORTS += collect_submodules("numpy")
+HIDDENIMPORTS += collect_submodules("numpy", filter=lambda name: ".tests" not in name and "._pyinstaller" not in name)
 
 # GDAL-based readers. Their compiled modules import each other, which PyInstaller cannot see: without
 # pyogrio._geometry geopandas could not read any file ("GDAL DLL could not be found"), without

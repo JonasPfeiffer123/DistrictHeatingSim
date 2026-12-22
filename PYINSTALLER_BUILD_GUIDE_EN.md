@@ -82,7 +82,10 @@ Both scripts:
 - after a successful build run the post-build steps in `build_common.post_build()`:
   - **`cleanup_device_specific_files()`** — removes `recent_projects.json` (per-machine state),
   - **`move_user_data_outside()`** — lifts `data/`, `project_data/`, `images/`, `leaflet/`
-    out of `_internal/` to the dist root so users can find and edit them.
+    out of `_internal/` to the dist root so users can find and edit them,
+  - **`collect_licenses()`** — writes `LICENSE`, `THIRD_PARTY_NOTICES.md` and `licenses/` (texts of all
+    bundled packages, list in `PACKAGES.txt`) to the dist root. It warns about packages that are only
+    available under the GPL; they must not be in the bundle. **Distribute these files with the exe.**
 
 ### Running / diagnosing the built exe
 
@@ -121,7 +124,8 @@ unsuitable here (slow startup, temp extraction, awkward with large bundled data)
 
 `spec_common.HIDDENIMPORTS` lists imports PyInstaller's static analysis cannot find
 (osmnx 2.x submodules, scipy C-extension submodules, rtree, CoolProp, the Qt-Agg
-matplotlib backend, …). `EXCLUDES` drops `PyQt5` / `PyQt6` / `PySide2` / `tkinter`.
+matplotlib backend, …). `EXCLUDES` drops `PyQt5` / `PyQt6` / `PySide2` / `tkinter`
+and development tools (PyInstaller itself, pytest, Sphinx, docutils).
 
 `spec_common.drop_unused_qt()` keeps only the Qt libraries in `QT_LIBRARIES`. PyInstaller would add the
 whole QML module tree, with libraries that are only available under the GPL or a commercial license

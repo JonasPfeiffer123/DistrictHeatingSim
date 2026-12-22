@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### License
+- **DistrictHeatingSim is now licensed under the MIT License** (was GPL-3.0). Possible since the GUI uses
+  PySide6 (LGPL-3.0) instead of PyQt6. Releases up to and including 2.1.0 stay under the GPL-3.0.
+- New `THIRD_PARTY_NOTICES.md` and `licenses/`. The Windows program now contains the license texts of all
+  bundled packages (folder `licenses` next to the exe).
+
 ### Changed results
 - **`P_max` of the building CSV takes effect** (BDEW). It was read but ignored. It is now the design heat
   load (DIN EN 12831): space heating without hot water, daily mean at `Normaußentemperatur`. Annual energy
