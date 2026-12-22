@@ -45,6 +45,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 - Dependency folium: nothing imported it (the map uses the bundled Leaflet).
+- Four old example scripts for PyQt5 (`16_interactive_matplotlib.py`,
+  `19_generator_schematic_test_window.py`, `20_leaflet_test.py`, `spidernet_diagramm_qpainter.py`).
 
 ## [2.1.0] - 2026-11-16
 

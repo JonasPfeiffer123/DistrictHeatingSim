@@ -203,14 +203,14 @@ All example files are located in the ``examples/`` directory of the project repo
       
       Interactive plots, maps and network visualization
       
-      See: ``16_interactive_matplotlib.py``, ``20_leaflet_test.py``, ``21_example_advanced_plots.py``
+      See: ``21_example_advanced_plots.py``
 
    .. grid-item-card:: 🧪 Testing & Development
       :text-align: center
       
       GUI component tests, benchmarks and development tools
       
-      See: ``19_generator_schematic_test_window.py``, ``example_interactive_network_plot.py``, ``benchmark_synthetic_net_generation.py``
+      See: ``example_interactive_network_plot.py``, ``benchmark_synthetic_net_generation.py``
 
 .. toctree::
    :maxdepth: 3

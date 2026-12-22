@@ -1495,8 +1495,7 @@ Same root cause as B4.
   literal `"examples\\data\\TRY\\…"` in `examples/14_example_photovoltaics.py` failed the gating
   `test_examples_smoke.py` on Linux CI (`FileNotFoundError` — `\` is not a separator on POSIX).
   Fixed to forward slashes (the convention in 08/09/10/18_stanet). **Still backslashed (not in the
-  smoke set, so not CI-gated — fix when touched):** `20_leaflet_test.py:53` (Qt, excluded),
-  `benchmark_synthetic_net_generation.py:16-18,74` and `generate_synthetic_gis_data.py:95,98-100`
+  smoke set, so not CI-gated — fix when touched):** `benchmark_synthetic_net_generation.py:16-18,74` and `generate_synthetic_gis_data.py:95,98-100`
   (dev/benchmark scripts). Forward slashes work on Windows too — no `os.path.join` churn needed.
 
 ## F. Release readiness & distribution (2026-06-15 audit)
@@ -2481,7 +2480,7 @@ the fonts at the display DPI and cuts labels off. **Seen in the screenshots, not
 a light background); the plant schematic draws "Speicher 1" over the "Vorlauf" label.
 
 ## I. Planned (2026-12-22)
-### I1. PyQt6 → PySide6 (steps 1–4 done 2026-12-22; prerequisite for a license other than the GPL)
+### I1. PyQt6 → PySide6 (steps 1–5 done 2026-12-22; prerequisite for a license other than the GPL)
 PyQt6 and PyQt6-WebEngine are the only GPL runtime dependencies; PySide6 is available under the LGPL-3.0.
 The app uses QtCore, QtGui, QtWidgets, QtWebChannel, QtWebEngineCore and QtWebEngineWidgets, none of
 which is GPL-only.
@@ -2527,15 +2526,15 @@ exception, on a copy of the Zittau project.
    console (every detailed time series failed). Checked inside the release exe, started without a
    console: all bundled app modules import, sequential and parallel time series, e2e P0 and P1
    (load profiles, hydraulics, energy, outdated).
-5. Acceptance: full tests on Windows and Linux CI, e2e scenarios, and by hand in the exe: map
+5. **Done** (Jonas tested by hand). Acceptance: full tests on Windows and Linux CI, e2e scenarios, and by hand in the exe: map
    (draw, edit, save, pick coordinates), pipe click in the network plot, cancelling running
    calculations, closing the app, German dialogs, dark theme.
 6. License change as a separate commit and release: `LICENSE`, `pyproject.toml` (license, classifier),
    README, `docs/`, license texts of Qt/PySide6 in the exe. Released versions stay under the GPL.
 
 License: MIT (Jonas, 2026-12-22). `leaflet/qwebchannel.js` (Qt, LGPL-3.0 option) stays a separate file
-under its own license; name it in the third-party notices. Four old example scripts still import PyQt5
-(`16`, `19`, `20`, `spidernet_diagramm_qpainter.py`): port or remove them before the license change.
+under its own license; name it in the third-party notices. The four old
+example scripts that imported PyQt5 are removed.
 
 ### I2. Offline geocoding with the German address data set (idea, optional)
 [heatbrAIn/deutsche-adressen](https://github.com/heatbrAIn/deutsche-adressen): 22.7 million address
