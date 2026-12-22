@@ -2508,7 +2508,7 @@ umlauts, no argument).
 - `disconnect()` of a signal that is not connected warns instead of raising `TypeError` → the two
   "disconnect first" blocks (`main_view.py`, `osm_dialogs_base.py`) now connect only once.
 
-**Checked on PySide6 after step 3 (Windows):** full tests without PyQt6 installed; e2e scenarios P0, P1 (load
+**Checked on PySide6 after step 3 (Windows):** full tests with PyQt6 blocked; e2e scenarios P0, P1 (load
 profiles, hydraulics, energy, outdated) and robustness (all but `osm_server_down`) without an unhandled
 exception, on a copy of the Zittau project.
 
