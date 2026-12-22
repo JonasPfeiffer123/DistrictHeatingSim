@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Dependency pandapipes pinned to 0.19.0 (was 0.17.0); reinstall with `pip install -e .`. Results
+  are unchanged (Görlitz, static and sliding supply temperature, 48–72 h in winter and summer: same
+  pipe sizes, KPIs and pump results identical). New: pandapipes warns when the water temperature at a
+  junction exceeds the boiling point.
+
 ## [2.1.0] - 2026-11-16
 
 Dependency update (pandapipes 0.17, pyslpheat 0.6 with corrected BDEW profiles,
