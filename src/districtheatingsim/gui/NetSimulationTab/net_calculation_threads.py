@@ -9,7 +9,7 @@ Threaded network initialization and calculation functionality.
 import copy
 import threading
 
-from PyQt6.QtCore import QThread, pyqtSignal
+from PySide6.QtCore import QThread, Signal
 
 from districtheatingsim.net_simulation_pandapipes.pp_net_initialisation_geojson import initialize_geojson
 from districtheatingsim.net_simulation_pandapipes.pp_net_time_series_simulation import (
@@ -47,8 +47,8 @@ class NetInitializationThread(QThread):
     Thread for network initialization tasks.
     """
 
-    calculation_done = pyqtSignal(object)
-    calculation_error = pyqtSignal(str)
+    calculation_done = Signal(object)
+    calculation_error = Signal(str)
 
     def __init__(self, NetworkGenerationData):
         """
@@ -99,8 +99,8 @@ class NetRecalculationThread(QThread):
     solver runs (e.g. after the user edits pipe parameters).
     """
 
-    calculation_done = pyqtSignal(object)
-    calculation_error = pyqtSignal(str)
+    calculation_done = Signal(object)
+    calculation_error = Signal(str)
 
     def __init__(self, NetworkGenerationData):
         """
@@ -134,11 +134,11 @@ class NetCalculationThread(QThread):
     can be cancelled between two time steps (BACKLOG UT-H1).
     """
 
-    calculation_done = pyqtSignal(object)
-    calculation_error = pyqtSignal(str)
+    calculation_done = Signal(object)
+    calculation_error = Signal(str)
     #: ``(done, total)`` time steps of the detailed calculation
-    progress = pyqtSignal(int, int)
-    calculation_cancelled = pyqtSignal()
+    progress = Signal(int, int)
+    calculation_cancelled = Signal()
 
     def __init__(self, NetworkGenerationData, simplified=False, workers=1):
         """

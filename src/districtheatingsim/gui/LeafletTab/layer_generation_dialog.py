@@ -12,8 +12,8 @@ import os
 
 import pandas as pd
 from pyproj import Transformer
-from PyQt6.QtCore import Qt, pyqtSignal
-from PyQt6.QtWidgets import (
+from PySide6.QtCore import Qt, Signal
+from PySide6.QtWidgets import (
     QApplication,
     QCheckBox,
     QComboBox,
@@ -41,8 +41,8 @@ class LayerGenerationDialog(QDialog):
     Dialog for generating layers for heat network visualization.
     """
 
-    accepted_inputs = pyqtSignal(object)
-    request_map_coordinate = pyqtSignal()
+    accepted_inputs = Signal(object)
+    request_map_coordinate = Signal()
 
     def __init__(self, base_path, config_manager, parent=None, project_crs: str = "EPSG:25833"):
         """

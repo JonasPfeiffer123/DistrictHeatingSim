@@ -14,9 +14,9 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg as FigureCanvas
 from matplotlib.figure import Figure
-from PyQt6.QtCore import Qt, pyqtSignal
-from PyQt6.QtGui import QBrush, QColor, QFont
-from PyQt6.QtWidgets import (
+from PySide6.QtCore import Qt, Signal
+from PySide6.QtGui import QBrush, QColor, QFont
+from PySide6.QtWidgets import (
     QFrame,
     QGridLayout,
     QGroupBox,
@@ -61,7 +61,7 @@ class ProjectExplorer(QWidget):
     for comparison analysis.
     """
 
-    variants_changed = pyqtSignal(object)  # Signal emitted when variant selection changes
+    variants_changed = Signal(object)  # Signal emitted when variant selection changes
 
     def __init__(self, folder_manager, config_manager, parent=None):
         super().__init__(parent)

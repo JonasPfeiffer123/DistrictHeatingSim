@@ -1,7 +1,7 @@
 """
 Main entry point for the DistrictHeatingSim application.
 
-This module provides a PyQt6-based GUI application for planning and optimizing
+This module provides a PySide6-based GUI application for planning and optimizing
 district heating networks. It implements the Model-View-Presenter (MVP) pattern
 with clear separation between data management, business logic, and user interface.
 
@@ -31,13 +31,13 @@ import logging
 import sys
 import warnings
 
-# Filter must precede the heavy PyQt6/GUI imports to suppress their import-time
+# Filter must precede the heavy PySide6/GUI imports to suppress their import-time
 # DeprecationWarnings, so these imports are intentionally below it (noqa: E402).
 warnings.filterwarnings("ignore", category=DeprecationWarning)
 
-from PyQt6 import QtWebEngineWidgets  # noqa: E402, F401 - must be imported before the QApplication exists
-from PyQt6.QtCore import QTimer  # noqa: E402
-from PyQt6.QtWidgets import QApplication  # noqa: E402
+from PySide6 import QtWebEngineWidgets  # noqa: E402, F401 - must be imported before the QApplication exists
+from PySide6.QtCore import QTimer  # noqa: E402
+from PySide6.QtWidgets import QApplication  # noqa: E402
 
 from districtheatingsim.gui.MainTab.main_data_manager import (  # noqa: E402
     DataManager,

@@ -348,7 +348,7 @@ class TestOneBuildingEditor:
         assert view.table_widget.rowCount() == 3
 
     def test_project_table_is_saved_when_leaving_the_tab(self, qtbot, tmp_path):
-        from PyQt6.QtWidgets import QLabel, QTableWidget, QTableWidgetItem
+        from PySide6.QtWidgets import QLabel, QTableWidget, QTableWidgetItem
 
         from districtheatingsim.gui.ProjectTab.project_tab import ProjectModel, ProjectPresenter
 

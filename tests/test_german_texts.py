@@ -14,9 +14,8 @@ from districtheatingsim.utilities.utilities import get_resource_path
 
 
 def test_qt_speaks_german(qapp):
-    from PyQt6.QtCore import Qt
-    from PyQt6.QtGui import QFileSystemModel
-    from PyQt6.QtWidgets import QDialogButtonBox
+    from PySide6.QtCore import Qt
+    from PySide6.QtWidgets import QDialogButtonBox, QFileSystemModel
 
     from districtheatingsim.gui.qt_translation import install_german_qt_translation
 
@@ -28,7 +27,7 @@ def test_qt_speaks_german(qapp):
 
 
 def test_storage_dialog_is_german_and_keeps_the_model_keys(qapp):
-    from PyQt6.QtWidgets import QComboBox, QGroupBox, QLabel
+    from PySide6.QtWidgets import QComboBox, QGroupBox, QLabel
 
     from districtheatingsim.gui.EnergySystemTab.technology_dialogs._storage import ThermalStorage1DDialog
 

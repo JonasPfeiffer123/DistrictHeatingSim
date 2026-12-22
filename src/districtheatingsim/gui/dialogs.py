@@ -6,8 +6,8 @@ Dialog windows for user input and configuration.
 :author: M.Eng. Jonas Pfeiffer
 """
 
-from PyQt6.QtCore import Qt
-from PyQt6.QtWidgets import QDialog, QFileDialog, QHBoxLayout, QLabel, QLineEdit, QPushButton, QVBoxLayout
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import QDialog, QFileDialog, QHBoxLayout, QLabel, QLineEdit, QPushButton, QVBoxLayout
 
 from districtheatingsim.utilities.project_location import (
     DWD_TRY_URL,

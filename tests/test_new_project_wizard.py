@@ -89,7 +89,7 @@ class TestWizard:
         assert "passt." in page.try_label.text()
 
     def test_own_try_file(self, wizard, tmp_path, monkeypatch):
-        from PyQt6.QtWidgets import QFileDialog
+        from PySide6.QtWidgets import QFileDialog
 
         own = tmp_path / "TRY2015_479961078494_Jahr.dat"  # Freiburg, from the DWD
         own.write_text("", encoding="utf-8")

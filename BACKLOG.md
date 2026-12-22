@@ -2480,7 +2480,7 @@ the fonts at the display DPI and cuts labels off. **Seen in the screenshots, not
 a light background); the plant schematic draws "Speicher 1" over the "Vorlauf" label.
 
 ## I. Planned (2026-12-22)
-### I1. PyQt6 → PySide6 (planned; prerequisite for a license other than the GPL)
+### I1. PyQt6 → PySide6 (steps 1–3 done 2026-12-22; prerequisite for a license other than the GPL)
 PyQt6 and PyQt6-WebEngine are the only GPL runtime dependencies; PySide6 is available under the LGPL-3.0.
 The app uses QtCore, QtGui, QtWidgets, QtWebChannel, QtWebEngineCore and QtWebEngineWidgets, none of
 which is GPL-only.
@@ -2501,10 +2501,11 @@ umlauts, no argument).
   as "no polygon". The e2e harness (`map_layer_names`) returns an array → use `JSON.stringify`.
 
 **Steps** (branch `refactor/pyside6`, one commit each):
-1. While still on PyQt6: the three dict signals and the list signal to `Signal(object)`; harness results
+1. **Done.** While still on PyQt6: the three dict signals and the list signal to `Signal(object)`; harness results
    as JSON; remove the dead `VisualizationTabView.update_map_view` (left over from folium).
-2. Add a test that loads the real map page and calls the web channel, so the bridge is covered in CI.
-3. Switch: imports and signal names in `src` (49 files) and `tests` (20), the moved import,
+2. **Done (after step 3).** A test that loads the real map page and calls the web channel
+   (`tests/test_map_web_channel.py`). Not possible with PyQt6: the web view crashed under offscreen Qt.
+3. **Done.** Switch: imports and signal names in `src` (49 files) and `tests` (20), the moved import,
    `pyproject.toml` (`PySide6` instead of the two PyQt6 packages), `PYTEST_QT_API` in `conftest.py`,
    the CI comments, README.
 4. PyInstaller: `EXCLUDES` in `spec_common.py` (exclude `PyQt6`, no longer `PySide6`), check the
@@ -2516,7 +2517,9 @@ umlauts, no argument).
 6. License change as a separate commit and release: `LICENSE`, `pyproject.toml` (license, classifier),
    README, `docs/`, license texts of Qt/PySide6 in the exe. Released versions stay under the GPL.
 
-Open: the new license.
+License: MIT (Jonas, 2026-12-22). `leaflet/qwebchannel.js` (Qt, LGPL-3.0 option) stays a separate file
+under its own license; name it in the third-party notices. Four old example scripts still import PyQt5
+(`16`, `19`, `20`, `spidernet_diagramm_qpainter.py`): port or remove them before the license change.
 
 ### I2. Offline geocoding with the German address data set (idea, optional)
 [heatbrAIn/deutsche-adressen](https://github.com/heatbrAIn/deutsche-adressen): 22.7 million address

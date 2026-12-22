@@ -412,7 +412,7 @@ function updateLayerOpacity() {
     }
 }
 
-// Funktion zum Exportieren eines einzelnen Layers als GeoJSON und Senden an PyQt5
+// Funktion zum Exportieren eines einzelnen Layers als GeoJSON und Senden an PySide6
 function exportSingleLayer(layer) {
     if (layer) {
         let singleLayerGeoJSON = layer.toGeoJSON();
@@ -445,7 +445,7 @@ function exportSingleLayer(layer) {
 
         const geojsonString = JSON.stringify(geojsonToSend);
 
-        // Senden der GeoJSON-Daten an PyQt5
+        // Senden der GeoJSON-Daten an PySide6
         if (window.pywebview) {
             window.pywebview.exportGeoJSON(geojsonString).then(response => {
                 console.log("Layer exportiert:", layer.options.name);

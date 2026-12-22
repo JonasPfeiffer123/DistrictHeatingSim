@@ -120,7 +120,7 @@ unsuitable here (slow startup, temp extraction, awkward with large bundled data)
 
 `spec_common.HIDDENIMPORTS` lists imports PyInstaller's static analysis cannot find
 (osmnx 2.x submodules, scipy C-extension submodules, rtree, CoolProp, the Qt-Agg
-matplotlib backend, …). `EXCLUDES` drops `PyQt5` / `PySide2` / `PySide6` / `tkinter`.
+matplotlib backend, …). `EXCLUDES` drops `PyQt5` / `PyQt6` / `PySide2` / `tkinter`.
 
 The geospatial stack is further covered by `hooks/hook-{fiona,geopandas,pyproj,shapely}.py`.
 
@@ -133,7 +133,7 @@ dist/
 └── DistrictHeatingSim/
     ├── DistrictHeatingSim.exe          # entry point
     ├── _internal/                       # Python runtime + libraries + app code
-    │   ├── python311.dll, base_library.zip, PyQt6/, pandas/, geopandas/ …
+    │   ├── python311.dll, base_library.zip, PySide6/, pandas/, geopandas/ …
     │   └── districtheatingsim/          # application code + config JSONs
     ├── data/                            # ← moved out of _internal (user-editable)
     ├── project_data/                    # ← moved out (≈55 MB Görlitz example)

@@ -12,9 +12,9 @@ import os
 import pandas as pd
 from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg as FigureCanvas
 from matplotlib.figure import Figure
-from PyQt6.QtCore import Qt, pyqtSignal
-from PyQt6.QtGui import QFont
-from PyQt6.QtWidgets import (
+from PySide6.QtCore import Qt, Signal
+from PySide6.QtGui import QFont
+from PySide6.QtWidgets import (
     QHBoxLayout,
     QHeaderView,
     QInputDialog,
@@ -47,7 +47,7 @@ class CostTab(QWidget):
     :signal data_added: Signal emitted when new data is added.
     """
 
-    data_added = pyqtSignal(object)  # Signal that transfers data as an object
+    data_added = Signal(object)  # Signal that transfers data as an object
 
     def __init__(self, folder_manager, config_manager, parent=None):
         """

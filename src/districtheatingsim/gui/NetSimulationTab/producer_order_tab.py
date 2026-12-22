@@ -8,8 +8,8 @@ Tab for selecting and ordering heat producers in district heating networks.
 
 import os
 
-from PyQt6.QtCore import Qt
-from PyQt6.QtWidgets import (
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import (
     QAbstractItemView,
     QGroupBox,
     QHBoxLayout,

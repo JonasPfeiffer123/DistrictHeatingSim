@@ -8,7 +8,7 @@ Dialog for configuring time series calculation parameters.
 
 import os
 
-from PyQt6.QtWidgets import (
+from PySide6.QtWidgets import (
     QButtonGroup,
     QDialog,
     QFileDialog,

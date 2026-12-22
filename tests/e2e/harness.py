@@ -41,9 +41,9 @@ import matplotlib  # noqa: E402
 
 matplotlib.use("Agg")
 
-from PyQt6 import QtWebEngineWidgets  # noqa: E402, F401 - must be imported before the QApplication exists
-from PyQt6.QtCore import QCoreApplication, QEventLoop, QThread  # noqa: E402
-from PyQt6.QtWidgets import QApplication, QDialog, QFileDialog, QInputDialog, QMessageBox  # noqa: E402
+from PySide6 import QtWebEngineWidgets  # noqa: E402, F401 - must be imported before the QApplication exists
+from PySide6.QtCore import QCoreApplication, QEventLoop, QThread  # noqa: E402
+from PySide6.QtWidgets import QApplication, QDialog, QFileDialog, QInputDialog, QMessageBox  # noqa: E402
 
 from districtheatingsim.gui.MainTab import main_data_manager  # noqa: E402
 

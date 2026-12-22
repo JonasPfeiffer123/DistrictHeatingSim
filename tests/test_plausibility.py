@@ -87,7 +87,7 @@ def test_german_number_format():
 
 
 def test_results_tab_shows_the_traffic_light(qapp):
-    from PyQt6.QtWidgets import QTableWidget
+    from PySide6.QtWidgets import QTableWidget
 
     from districtheatingsim.gui.EnergySystemTab._07_results_tab import ResultsTab
     from districtheatingsim.utilities.plausibility import RATING_COLORS
@@ -106,7 +106,7 @@ def test_results_tab_shows_the_traffic_light(qapp):
 
 def test_network_panel_shows_the_traffic_light(qapp):
     import pandas as pd
-    from PyQt6.QtWidgets import QLabel
+    from PySide6.QtWidgets import QLabel
 
     from districtheatingsim.gui.NetSimulationTab.network_info_panel import NetworkInfoPanel
 

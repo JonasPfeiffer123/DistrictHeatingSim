@@ -7,8 +7,8 @@ Energy System Tab Utilities Module
 Utility classes for Energy System Tab, including collapsible sections, checkable combo boxes, and custom JSON encoding.
 """
 
-from PyQt6.QtCore import QSize, Qt
-from PyQt6.QtWidgets import QComboBox, QPushButton, QSizePolicy, QVBoxLayout, QWidget
+from PySide6.QtCore import QSize, Qt
+from PySide6.QtWidgets import QComboBox, QPushButton, QSizePolicy, QVBoxLayout, QWidget
 
 # CustomJSONEncoder moved to the GUI-free domain core (BACKLOG B5); re-exported here
 # for backward compatibility with code importing it from this module.

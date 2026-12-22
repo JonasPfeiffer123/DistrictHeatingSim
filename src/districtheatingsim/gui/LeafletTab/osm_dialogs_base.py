@@ -21,8 +21,8 @@ Subclasses must provide:
 import json
 import os
 
-from PyQt6.QtCore import Qt
-from PyQt6.QtWidgets import QDialog, QMessageBox
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import QDialog, QMessageBox
 
 
 class OSMDownloadDialogBase(QDialog):
@@ -125,7 +125,7 @@ class OSMDownloadDialogBase(QDialog):
             self.visualization_tab.view.web_view.page().runJavaScript(js_code, handle_result)
 
             # Wait a bit for the callback (simple blocking approach).
-            from PyQt6.QtCore import QEventLoop, QTimer
+            from PySide6.QtCore import QEventLoop, QTimer
 
             loop = QEventLoop()
             QTimer.singleShot(100, loop.quit)

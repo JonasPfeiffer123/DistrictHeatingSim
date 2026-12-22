@@ -7,9 +7,9 @@ Generator Schematic Module
 Custom QGraphicsScene and QGraphicsView for generator schematic editor with custom items and connections.
 """
 
-from PyQt6.QtCore import QLineF, QPointF, QRectF, Qt, pyqtSignal
-from PyQt6.QtGui import QColor, QFont, QPainter, QPainterPath, QPen
-from PyQt6.QtWidgets import (
+from PySide6.QtCore import QLineF, QPointF, QRectF, Qt, Signal
+from PySide6.QtGui import QColor, QFont, QPainter, QPainterPath, QPen
+from PySide6.QtWidgets import (
     QGraphicsItem,
     QGraphicsLineItem,
     QGraphicsPathItem,
@@ -87,7 +87,7 @@ class CustomGraphicsView(QGraphicsView):
 
 class CustomGraphicsScene(QGraphicsScene):
     # Signal to emit mouse position updates
-    mouse_position_changed = pyqtSignal(float, float)
+    mouse_position_changed = Signal(float, float)
 
     def __init__(self, x, y, width, height, parent=None):
         super().__init__(x, y, width, height, parent)

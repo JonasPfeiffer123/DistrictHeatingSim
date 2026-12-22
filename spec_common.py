@@ -15,7 +15,7 @@ from PyInstaller.utils.hooks import collect_data_files, collect_submodules, copy
 ENTRY_SCRIPT = os.path.join("src", "districtheatingsim", "DistrictHeatingSim.py")
 
 # Toolkits we never want pulled in.
-EXCLUDES = ["PyQt5", "PySide2", "PySide6", "tkinter"]
+EXCLUDES = ["PyQt5", "PyQt6", "PySide2", "tkinter"]
 
 # Imports PyInstaller's static analysis cannot discover on its own.
 HIDDENIMPORTS = [

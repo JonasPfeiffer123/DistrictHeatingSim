@@ -21,14 +21,14 @@ jobs:
       matrix:
         python-version: ["3.11", "3.12"]
     env:
-      # Force headless Qt so importing any module that pulls in PyQt6 does not
+      # Force headless Qt so importing any module that pulls in PySide6 does not
       # need an X server on the CI runner.
       QT_QPA_PLATFORM: offscreen
     steps:
       - uses: actions/checkout@v4
 
-      # PyQt6 needs these shared libraries even to *import* (e.g. libEGL.so.1),
-      # before any offscreen rendering. The domain-core tests pull in PyQt6
+      # PySide6 needs these shared libraries even to *import* (e.g. libEGL.so.1),
+      # before any offscreen rendering. The domain-core tests pull in PySide6
       # transitively (energy_system imports CustomJSONEncoder from the gui package),
       # so every test module needs them.
       - name: Install system libraries for headless Qt

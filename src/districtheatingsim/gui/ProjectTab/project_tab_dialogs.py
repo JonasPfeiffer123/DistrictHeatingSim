@@ -9,8 +9,8 @@ Dialog windows for project tab functionality including data input and progress d
 
 from geopy.geocoders import Nominatim
 from pyproj import Transformer
-from PyQt6.QtCore import Qt
-from PyQt6.QtWidgets import (
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import (
     QCheckBox,
     QDialog,
     QDialogButtonBox,

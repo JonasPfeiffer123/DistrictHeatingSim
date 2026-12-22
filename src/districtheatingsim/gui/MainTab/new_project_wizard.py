@@ -21,8 +21,8 @@ The page logic that needs no widgets (name check) is a plain function; the rest 
 import os
 from dataclasses import dataclass
 
-from PyQt6.QtCore import QThread, pyqtSignal
-from PyQt6.QtWidgets import (
+from PySide6.QtCore import QThread, Signal
+from PySide6.QtWidgets import (
     QButtonGroup,
     QComboBox,
     QFileDialog,
@@ -140,8 +140,8 @@ def new_project_summary(choice: NewProjectChoice) -> str:
 class PlaceSearchThread(QThread):
     """Looks up the project's place with Nominatim without blocking the assistant."""
 
-    found = pyqtSignal(object)  # (lat, lon, display_name) or None
-    failed = pyqtSignal(str)
+    found = Signal(object)  # (lat, lon, display_name) or None
+    failed = Signal(str)
 
     def __init__(self, query: str):
         super().__init__()

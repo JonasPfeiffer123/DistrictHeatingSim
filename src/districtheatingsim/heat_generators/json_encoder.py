@@ -5,7 +5,7 @@ JSON encoder for energy-system serialization.
 GUI-free ``json.JSONEncoder`` that handles the non-standard types produced by the
 domain core (numpy scalars/arrays, pandas DataFrames, heat-generator/storage
 objects). Lives here — not in the ``gui`` package — so that
-``energy_system.save_to_json`` does not drag PyQt6 into the GUI-free domain core
+``energy_system.save_to_json`` does not drag PySide6 into the GUI-free domain core
 (BACKLOG B5). The GUI re-exports it from ``EnergySystemTab/_10_utilities.py``.
 
 :author: M.Eng. Jonas Pfeiffer

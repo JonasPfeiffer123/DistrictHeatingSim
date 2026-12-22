@@ -9,8 +9,8 @@ Dialog for configuring network generation parameters with tabbed interface.
 import json
 import os
 
-from PyQt6.QtCore import Qt
-from PyQt6.QtWidgets import QDialog, QPushButton, QTabWidget, QVBoxLayout
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import QDialog, QPushButton, QTabWidget, QVBoxLayout
 
 from districtheatingsim.gui.NetSimulationTab.diameter_optimization_tab import DiameterOptimizationTab
 from districtheatingsim.gui.NetSimulationTab.network_config_tab import NetworkConfigTab

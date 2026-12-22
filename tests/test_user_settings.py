@@ -87,7 +87,7 @@ class TestExampleProject:
         assert os.path.exists(os.path.join(again, "eigene_datei.txt"))  # the user's changes are kept
 
     def test_main_window_opens_the_copy_not_the_bundled_folder(self, qapp, monkeypatch, tmp_path):
-        from PyQt6.QtWidgets import QMessageBox
+        from PySide6.QtWidgets import QMessageBox
 
         from districtheatingsim.gui.MainTab import main_view
 

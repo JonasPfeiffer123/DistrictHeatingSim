@@ -13,7 +13,7 @@ which touches no widgets and is unit-testable without a ``QThread``.
 from collections import namedtuple
 
 import pandas as pd
-from PyQt6.QtCore import QThread, pyqtSignal
+from PySide6.QtCore import QThread, Signal
 
 from districtheatingsim.gui.utilities import convert_to_serializable
 from districtheatingsim.heat_requirement.building_profiles_io import write_building_profiles
@@ -173,8 +173,8 @@ class HeatDemandThread(QThread):
     :signal calculation_error: Emitted with the formatted message when the calculation fails.
     """
 
-    calculation_done = pyqtSignal(object)
-    calculation_error = pyqtSignal(str)
+    calculation_done = Signal(object)
+    calculation_error = Signal(str)
 
     def __init__(
         self,

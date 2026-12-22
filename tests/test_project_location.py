@@ -187,7 +187,7 @@ class TestHeatDemand:
 class TestClimateDataQuestion:
     @pytest.fixture
     def presenter(self, qapp, monkeypatch):
-        from PyQt6.QtWidgets import QMessageBox
+        from PySide6.QtWidgets import QMessageBox
 
         questions = []
         answer = {"button": QMessageBox.StandardButton.No}
@@ -205,7 +205,7 @@ class TestClimateDataQuestion:
         return presenter, questions, answer
 
     def test_far_away_try_is_asked_once(self, presenter):
-        from PyQt6.QtWidgets import QMessageBox
+        from PySide6.QtWidgets import QMessageBox
 
         from districtheatingsim.gui.BuildingTab.building_tab import BuildingPresenter
 

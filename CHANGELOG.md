@@ -23,6 +23,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   pipe sizes, KPIs and pump results identical). New: pandapipes warns when the water temperature at a
   junction exceeds the boiling point.
 
+- The GUI uses PySide6 instead of PyQt6 (BACKLOG I1). Reinstall with `pip install -e .`; the packages
+  `PyQt6` and `PyQt6-WebEngine` are no longer needed and can be uninstalled.
+
 ### Removed
 - Dependency folium: nothing imported it (the map uses the bundled Leaflet).
 

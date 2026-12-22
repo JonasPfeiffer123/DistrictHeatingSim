@@ -10,9 +10,9 @@ from datetime import datetime
 
 import numpy as np
 import pandas as pd
-from PyQt6.QtCore import Qt, pyqtSignal
-from PyQt6.QtGui import QStandardItem, QStandardItemModel
-from PyQt6.QtWidgets import QComboBox, QListView
+from PySide6.QtCore import Qt, Signal
+from PySide6.QtGui import QStandardItem, QStandardItemModel
+from PySide6.QtWidgets import QComboBox, QListView
 
 
 class NoScrollComboBox(QComboBox):
@@ -39,7 +39,7 @@ class CheckableComboBox(QComboBox):
        Extends QComboBox to provide checkbox functionality for each item.
     """
 
-    checkedStateChanged = pyqtSignal()
+    checkedStateChanged = Signal()
 
     def __init__(self, parent=None):
         """

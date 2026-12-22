@@ -68,13 +68,13 @@ def test_network_not_calculated_yet_has_no_station_loads(tmp_path):
 
 @pytest.fixture
 def cost_tab(qapp):
-    from PyQt6.QtCore import QObject, pyqtSignal
-    from PyQt6.QtWidgets import QWidget
+    from PySide6.QtCore import QObject, Signal
+    from PySide6.QtWidgets import QWidget
 
     from districtheatingsim.gui.EnergySystemTab._05_cost_tab import CostTab
 
     class Folders(QObject):
-        project_folder_changed = pyqtSignal(str)
+        project_folder_changed = Signal(str)
         variant_folder = None
 
     class Parent(QWidget):

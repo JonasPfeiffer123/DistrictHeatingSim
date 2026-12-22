@@ -11,7 +11,7 @@ data management layers.
 import os
 import shutil
 
-from PyQt6.QtWidgets import QInputDialog
+from PySide6.QtWidgets import QInputDialog
 
 from districtheatingsim.gui.MainTab.project_structure import (
     DEFAULT_VARIANT_NAME,

@@ -14,19 +14,19 @@ import tempfile
 import traceback
 
 try:
-    from PyQt6.QtWebChannel import QWebChannel
-    from PyQt6.QtWebEngineCore import QWebEngineSettings
-    from PyQt6.QtWebEngineWidgets import QWebEngineView
+    from PySide6.QtWebChannel import QWebChannel
+    from PySide6.QtWebEngineCore import QWebEngineSettings
+    from PySide6.QtWebEngineWidgets import QWebEngineView
 
     WEBENGINE_AVAILABLE = True
 except ImportError:
     WEBENGINE_AVAILABLE = False
     logging.getLogger(__name__).warning(
-        "PyQt6.QtWebEngineWidgets not available. Interactive plot will use fallback label."
+        "PySide6.QtWebEngineWidgets not available. Interactive plot will use fallback label."
     )
 
-from PyQt6.QtCore import QObject, Qt, QUrl, pyqtSignal, pyqtSlot
-from PyQt6.QtWidgets import QComboBox, QLabel, QVBoxLayout, QWidget
+from PySide6.QtCore import QObject, Qt, QUrl, Signal, Slot
+from PySide6.QtWidgets import QComboBox, QLabel, QVBoxLayout, QWidget
 
 from districtheatingsim.net_simulation_pandapipes.interactive_network_plot import InteractiveNetworkPlot
 from districtheatingsim.utilities.utilities import get_resource_path
@@ -56,9 +56,9 @@ class PipeClickBridge(QObject):
     ``runJavaScript`` every 200 ms for as long as the widget exists (BACKLOG G10).
     """
 
-    pipe_clicked = pyqtSignal(int)
+    pipe_clicked = Signal(int)
 
-    @pyqtSlot(int)
+    @Slot(int)
     def pipeClicked(self, pipe_idx: int) -> None:
         """Slot called from JavaScript with the index of the clicked pipe."""
         self.pipe_clicked.emit(int(pipe_idx))
@@ -74,7 +74,7 @@ class NetworkPlotWidget(QWidget):
     highlight a pipe from an external selection.
     """
 
-    pipe_selected = pyqtSignal(int)  # pipe index
+    pipe_selected = Signal(int)  # pipe index
 
     # JavaScript injected into every generated HTML file (after the inlined qwebchannel.js).
     # A pipe click highlights the pipe and is pushed to Python through the web channel.
@@ -241,9 +241,7 @@ class NetworkPlotWidget(QWidget):
                 self._page_ready = False
                 self._canvas.setUrl(QUrl.fromLocalFile(self._plot_html_path))
             else:
-                self._canvas.setText(
-                    "Interactive visualization requires PyQt6-WebEngine.\nPlease install: pip install PyQt6-WebEngine"
-                )
+                self._canvas.setText("Interactive visualization requires PySide6.\nPlease install: pip install PySide6")
 
         except Exception as e:
             logger.error(f"Error creating interactive plot: {e}\n{traceback.format_exc()}")
@@ -303,7 +301,7 @@ class NetworkPlotWidget(QWidget):
             self._channel.registerObject("pipeBridge", self._click_bridge)
             self._canvas.page().setWebChannel(self._channel)
         else:
-            self._canvas = QLabel("Interactive plot requires PyQt6-WebEngine")
+            self._canvas = QLabel("Interactive plot requires PySide6")
             self._canvas.setMinimumSize(500, 500)
             self._canvas.setAlignment(Qt.AlignmentFlag.AlignCenter)
 

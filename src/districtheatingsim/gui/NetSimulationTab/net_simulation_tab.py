@@ -20,9 +20,9 @@ import traceback
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from PyQt6.QtCore import Qt, QTimer, pyqtSignal
-from PyQt6.QtGui import QAction
-from PyQt6.QtWidgets import (
+from PySide6.QtCore import Qt, QTimer, Signal
+from PySide6.QtGui import QAction
+from PySide6.QtWidgets import (
     QHBoxLayout,
     QMenuBar,
     QMessageBox,
@@ -78,7 +78,7 @@ class NetSimulationTab(QWidget):
     visualization of heating network data using pandapipes.
     """
 
-    data_added = pyqtSignal(object)
+    data_added = Signal(object)
 
     def __init__(self, folder_manager, data_manager, config_manager, parent=None):
         """
