@@ -118,7 +118,7 @@ def project_presenter(qapp, tmp_path):
 
 
 def _answer(monkeypatch, button):
-    from PyQt6.QtWidgets import QMessageBox
+    from PySide6.QtWidgets import QMessageBox
 
     asked = []
 
@@ -132,7 +132,7 @@ def _answer(monkeypatch, button):
 
 class TestChangeProjectCrs:
     def test_switch_converts_the_building_coordinates(self, project_presenter, monkeypatch):
-        from PyQt6.QtWidgets import QMessageBox
+        from PySide6.QtWidgets import QMessageBox
 
         presenter, folder_manager, calls, csv_path = project_presenter
         _write_building_csv(csv_path, FREIBURG_WGS84, "EPSG:25833")
@@ -148,7 +148,7 @@ class TestChangeProjectCrs:
         assert settings["crs"] == "EPSG:25832"
 
     def test_cancel_keeps_crs_and_coordinates(self, project_presenter, monkeypatch):
-        from PyQt6.QtWidgets import QMessageBox
+        from PySide6.QtWidgets import QMessageBox
 
         presenter, folder_manager, calls, csv_path = project_presenter
         _write_building_csv(csv_path, FREIBURG_WGS84, "EPSG:25833")
@@ -160,7 +160,7 @@ class TestChangeProjectCrs:
         assert read_building_coordinates(csv_path)[0] == pytest.approx(before)
 
     def test_geocoding_outside_the_zone_offers_the_fitting_crs(self, project_presenter, monkeypatch):
-        from PyQt6.QtWidgets import QMessageBox
+        from PySide6.QtWidgets import QMessageBox
 
         presenter, folder_manager, calls, csv_path = project_presenter
         _write_building_csv(csv_path, FREIBURG_WGS84, "EPSG:25833")
@@ -170,7 +170,7 @@ class TestChangeProjectCrs:
         assert folder_manager.project_crs == "EPSG:25832"
 
     def test_geocoding_inside_the_zone_asks_nothing(self, project_presenter, monkeypatch):
-        from PyQt6.QtWidgets import QMessageBox
+        from PySide6.QtWidgets import QMessageBox
 
         presenter, folder_manager, calls, csv_path = project_presenter
         _write_building_csv(csv_path, ZITTAU_WGS84, "EPSG:25833")

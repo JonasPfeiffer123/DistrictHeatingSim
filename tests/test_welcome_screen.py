@@ -8,7 +8,7 @@ instead and is compact enough to fit at 125 % on a 1080p screen.
 """
 
 import pytest
-from PyQt6.QtWidgets import QApplication, QFrame, QPushButton, QWidget
+from PySide6.QtWidgets import QApplication, QFrame, QPushButton, QWidget
 
 from districtheatingsim.utilities.utilities import get_resource_path
 
@@ -60,7 +60,7 @@ def test_nothing_is_squeezed(show_welcome, scaling):
 
 
 def test_fits_without_scrolling_at_125_percent(show_welcome):
-    from PyQt6.QtWidgets import QScrollArea
+    from PySide6.QtWidgets import QScrollArea
 
     screen = show_welcome(*MAXIMISED["125 %"])
     page_scroll = screen.findChild(QScrollArea, "welcomePageScroll")

@@ -7,7 +7,7 @@ Tab for network configuration parameters in district heating systems.
 """
 
 import pandapipes as pp
-from PyQt6.QtWidgets import QCheckBox, QComboBox, QGroupBox, QHBoxLayout, QLabel, QLineEdit, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QCheckBox, QComboBox, QGroupBox, QHBoxLayout, QLabel, QLineEdit, QVBoxLayout, QWidget
 
 from districtheatingsim.gui.utilities import NoScrollComboBox
 from districtheatingsim.net_simulation_pandapipes.pipe_std_types import (

@@ -8,7 +8,7 @@ Dispatch logic (prefix matching, order) is preserved verbatim from the original
 :author: M.Eng. Jonas Pfeiffer
 """
 
-from PyQt6.QtWidgets import QDialog, QDialogButtonBox, QVBoxLayout
+from PySide6.QtWidgets import QDialog, QDialogButtonBox, QVBoxLayout
 
 from districtheatingsim.gui.EnergySystemTab.technology_dialogs._combustion import (
     BiomassBoilerDialog,

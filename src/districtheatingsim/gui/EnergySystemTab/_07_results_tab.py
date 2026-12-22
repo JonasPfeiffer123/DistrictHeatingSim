@@ -13,8 +13,8 @@ import numpy as np
 from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg as FigureCanvas
 from matplotlib.backends.backend_qtagg import NavigationToolbar2QT as NavigationToolbar
 from matplotlib.figure import Figure
-from PyQt6.QtCore import pyqtSignal
-from PyQt6.QtWidgets import (
+from PySide6.QtCore import Signal
+from PySide6.QtWidgets import (
     QApplication,
     QCheckBox,
     QHBoxLayout,
@@ -125,14 +125,14 @@ class ResultsTab(QWidget):
     A QWidget subclass representing the ResultsTab.
 
     Attributes:
-        data_added (pyqtSignal): A signal that emits data as an object.
+        data_added (Signal): A signal that emits data as an object.
         data_manager (DataManager): An instance of the DataManager class for managing data.
         parent (QWidget): The parent widget.
         results (dict): A dictionary to store results.
         selected_variables (list): A list of selected variables for plotting.
     """
 
-    data_added = pyqtSignal(object)  # Signal, das Daten als Objekt überträgt
+    data_added = Signal(object)  # Signal, das Daten als Objekt überträgt
 
     def __init__(self, data_manager, parent=None):
         """
@@ -458,7 +458,7 @@ class ResultsTab(QWidget):
         """
         Fills the traffic-light table: storage per m² collector, full-load hours.
         """
-        from PyQt6.QtGui import QColor
+        from PySide6.QtGui import QColor
 
         from districtheatingsim.utilities.plausibility import (
             RATING_COLORS,

@@ -13,7 +13,7 @@ import os
 from types import SimpleNamespace
 
 import pytest
-from PyQt6.QtWidgets import QFileDialog, QInputDialog, QMessageBox
+from PySide6.QtWidgets import QFileDialog, QInputDialog, QMessageBox
 
 from districtheatingsim.gui.MainTab.main_view import HeatSystemDesignGUI
 
@@ -76,7 +76,7 @@ class TestUnsavedChanges:
 
         monkeypatch.setattr(QMessageBox, "exec", exec_)
         monkeypatch.setattr(QMessageBox, "clickedButton", lambda box: box._clicked)
-        from PyQt6.QtWidgets import QWidget
+        from PySide6.QtWidgets import QWidget
 
         parent = QWidget()  # the message box needs a widget as parent
         parent.base_path = window.base_path
@@ -185,7 +185,7 @@ def test_variant_switch_takes_the_newest_config_without_asking(tmp_path):
 
 @pytest.mark.parametrize("handler", ["_on_initialization_done", "_on_recalculation_done"])
 def test_net_changes_are_unsaved_and_pipe_edits_get_a_new_stamp(qapp, monkeypatch, handler):
-    from PyQt6.QtWidgets import QProgressBar
+    from PySide6.QtWidgets import QProgressBar
 
     from districtheatingsim.gui.NetSimulationTab.net_simulation_tab import NetSimulationTab
 

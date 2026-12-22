@@ -11,7 +11,7 @@ import os
 from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg as FigureCanvas
 from matplotlib.backends.backend_qtagg import NavigationToolbar2QT as NavigationToolbar
 from matplotlib.figure import Figure
-from PyQt6.QtWidgets import (
+from PySide6.QtWidgets import (
     QComboBox,
     QFileDialog,
     QGroupBox,

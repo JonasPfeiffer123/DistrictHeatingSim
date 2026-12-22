@@ -13,7 +13,7 @@ import os
 from types import SimpleNamespace
 
 import pytest
-from PyQt6.QtWidgets import QFileDialog, QMessageBox
+from PySide6.QtWidgets import QFileDialog, QMessageBox
 
 from districtheatingsim.utilities.error_messages import describe_error, report_error
 from districtheatingsim.utilities.web_services import ServiceUnavailableError
@@ -151,7 +151,7 @@ class TestEnergySystem:
 
 @pytest.mark.parametrize(("text", "valid", "stored"), [("abc", False, "abc"), ("0", False, "0"), ("1,1", True, "1.1")])
 def test_scale_factor_message(qapp, monkeypatch, text, valid, stored):
-    from PyQt6.QtWidgets import QLineEdit
+    from PySide6.QtWidgets import QLineEdit
 
     from districtheatingsim.gui.EnergySystemTab._01_energy_system_main_tab import EnergySystemTab
 

@@ -3,14 +3,14 @@ German texts for Qt's own widgets (user test 2026-10-08, UT-M2).
 
 Without a translation Qt shows its built-in English texts: "OK"/"Cancel"/"Yes"/"No" in every
 message box and dialog, "Name"/"Size"/"Type"/"Date Modified" in the project tab's file tree,
-"Open"/"Save" in the file dialogs. PyQt6 ships the German translation; it is installed at start.
+"Open"/"Save" in the file dialogs. PySide6 ships the German translation; it is installed at start.
 
 :author: M.Eng. Jonas Pfeiffer
 """
 
 import logging
 
-from PyQt6.QtCore import QLibraryInfo, QLocale, QTranslator
+from PySide6.QtCore import QLibraryInfo, QLocale, QTranslator
 
 logger = logging.getLogger(__name__)
 

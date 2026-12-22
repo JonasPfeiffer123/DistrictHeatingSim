@@ -173,7 +173,7 @@ class TestMarking:
     def test_project_table_marks_the_rows(self, qapp, tmp_path, fake_nominatim):
         from types import SimpleNamespace
 
-        from PyQt6.QtWidgets import QTableWidget
+        from PySide6.QtWidgets import QTableWidget
 
         from districtheatingsim.gui.ProjectTab.project_tab import ProjectModel, ProjectPresenter
 

@@ -12,9 +12,9 @@ network plot widget can highlight the corresponding pipe.
 import logging
 
 import pandapipes as pp
-from PyQt6.QtCore import Qt, pyqtSignal
-from PyQt6.QtGui import QBrush, QColor, QFont
-from PyQt6.QtWidgets import (
+from PySide6.QtCore import Qt, Signal
+from PySide6.QtGui import QBrush, QColor, QFont
+from PySide6.QtWidgets import (
     QAbstractItemView,
     QHBoxLayout,
     QHeaderView,
@@ -64,7 +64,7 @@ class PipeConfigTable(QWidget):
     user selects a row.
     """
 
-    pipe_highlight_requested = pyqtSignal(int)  # pipe index
+    pipe_highlight_requested = Signal(int)  # pipe index
 
     _COLUMNS = ["Index", "Name", "Von", "Nach", "Länge [m]", "Std-Typ", "DN [mm]", "k [mm]"]
 

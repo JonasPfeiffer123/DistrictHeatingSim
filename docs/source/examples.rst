@@ -154,16 +154,6 @@ Annuity Calculation
 
 Annuity and financial calculations example.
 
-Interactive Plotting
-~~~~~~~~~~~~~~~~~~~~~
-
-.. literalinclude:: ../../examples/16_interactive_matplotlib.py
-   :language: python
-   :linenos:
-   :caption: 16_interactive_matplotlib.py
-
-Interactive plotting and visualization example.
-
 Seasonal Storage
 ~~~~~~~~~~~~~~~~
 
@@ -186,26 +176,6 @@ STANET to Pandapipes Conversion
    :caption: 18_stanet_to_pandapipes.py
 
 STANET to pandapipes conversion example.
-
-Generator Schematic Test
-~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. literalinclude:: ../../examples/19_generator_schematic_test_window.py
-   :language: python
-   :linenos:
-   :caption: 19_generator_schematic_test_window.py
-
-Generator schematic testing example.
-
-Leaflet Map Visualization
-~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. literalinclude:: ../../examples/20_leaflet_test.py
-   :language: python
-   :linenos:
-   :caption: 20_leaflet_test.py
-
-Interactive map visualization with Leaflet example.
 
 Running Examples
 ================

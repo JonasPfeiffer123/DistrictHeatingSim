@@ -20,11 +20,11 @@ import os
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
-# This machine has PyQt5, PyQt6 and PySide6 all installed. pytest-qt would
-# otherwise auto-pick the wrong binding and corrupt the PyQt6 import in-process
-# ("cannot import type ... from PyQt6.QtCore"). Pin it to PyQt6 (the binding the
+# Other Qt bindings (PyQt5, PyQt6) may be installed as well. pytest-qt would
+# otherwise auto-pick the wrong binding and corrupt the PySide6 import in-process
+# ("cannot import type ... from PySide6.QtCore"). Pin it to PySide6 (the binding the
 # app uses). Must be set before the pytest-qt plugin reads it.
-os.environ.setdefault("PYTEST_QT_API", "pyqt6")
+os.environ.setdefault("PYTEST_QT_API", "pyside6")
 
 # Keep the user's real settings (recent-projects list in %APPDATA%) out of the test run; the
 # subprocess tests inherit the variable.
@@ -36,7 +36,7 @@ os.environ.setdefault("DHS_SETTINGS_DIR", tempfile.mkdtemp(prefix="dhs-test-sett
 # exists. Importing it here, before any test creates one, lets GUI tests import such modules in
 # any order.
 try:
-    from PyQt6 import QtWebEngineWidgets  # noqa: F401
+    from PySide6 import QtWebEngineWidgets  # noqa: F401
 except ImportError:  # QtWebEngine not installed - tests that need it fail on their own import
     pass
 
@@ -52,7 +52,7 @@ def qapp():
     Qt requires a single QApplication instance per process; reuse the existing
     one if another test (or the IDE) already created it.
     """
-    from PyQt6.QtWidgets import QApplication
+    from PySide6.QtWidgets import QApplication
 
     return QApplication.instance() or QApplication([])
 

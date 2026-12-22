@@ -15,7 +15,51 @@ from PyInstaller.utils.hooks import collect_data_files, collect_submodules, copy
 ENTRY_SCRIPT = os.path.join("src", "districtheatingsim", "DistrictHeatingSim.py")
 
 # Toolkits we never want pulled in.
-EXCLUDES = ["PyQt5", "PySide2", "PySide6", "tkinter"]
+EXCLUDES = ["PyQt5", "PyQt6", "PySide2", "tkinter"]
+
+# Qt libraries the app needs: what its six Qt modules, the WebEngine process and the plugins link to.
+# PyInstaller's QML hook adds the whole QML module tree with libraries that are only available under
+# the GPL or a commercial license (Charts, Data Visualization, Graphs, Quick 3D, Virtual Keyboard, ...).
+# The app has no QML, and the exe must only contain LGPL parts of Qt (BACKLOG I1). If the exe misses a
+# library after a Qt update, check its license before adding it here.
+QT_LIBRARIES = {
+    "Qt6Core",
+    "Qt6Gui",
+    "Qt6Network",
+    "Qt6OpenGL",
+    "Qt6Pdf",
+    "Qt6Positioning",
+    "Qt6PrintSupport",
+    "Qt6Qml",
+    "Qt6QmlMeta",
+    "Qt6QmlModels",
+    "Qt6QmlWorkerScript",
+    "Qt6Quick",
+    "Qt6QuickWidgets",
+    "Qt6SerialPort",
+    "Qt6Svg",
+    "Qt6WebChannel",
+    "Qt6WebEngineCore",
+    "Qt6WebEngineWidgets",
+    "Qt6Widgets",
+}
+
+
+def keep_qt_file(name):
+    """Whether the bundled file *name* (path inside the bundle) is no unneeded part of Qt."""
+    parts = name.replace("\\", "/").split("/")
+    if parts[0] != "PySide6":
+        return True
+    if parts[1] == "qml" or "qmltooling" in parts or "virtualkeyboard" in parts[-1].lower():
+        return False
+    stem, extension = os.path.splitext(parts[-1])
+    return not (extension.lower() == ".dll" and stem.startswith("Qt6") and stem not in QT_LIBRARIES)
+
+
+def drop_unused_qt(toc):
+    """Filter a PyInstaller TOC (``a.binaries`` / ``a.datas``) with :func:`keep_qt_file`."""
+    return [entry for entry in toc if keep_qt_file(entry[0])]
+
 
 # Imports PyInstaller's static analysis cannot discover on its own.
 HIDDENIMPORTS = [
@@ -81,6 +125,14 @@ HIDDENIMPORTS = [
 # this via its updated numpy hook.)
 HIDDENIMPORTS += collect_submodules("numpy")
 
+# GDAL-based readers. Their compiled modules import each other, which PyInstaller cannot see: without
+# pyogrio._geometry geopandas could not read any file ("GDAL DLL could not be found"), without
+# rasterio.serde no elevation model. Both also need their GDAL/PROJ data (see get_datas). rasterio is
+# the optional "elevation" extra; without it nothing is collected.
+_GDAL_PACKAGES = ("pyogrio", "rasterio")
+for _package in _GDAL_PACKAGES:
+    HIDDENIMPORTS += collect_submodules(_package, filter=lambda name: ".tests" not in name)
+
 # App resource folders bundled as plain data. Whole-directory copies, so new modules
 # added inside them are picked up automatically. ``move_user_data_outside()`` in
 # build_common.py later lifts data/project_data/images/leaflet out of _internal so
@@ -132,6 +184,9 @@ def get_datas():
         (os.path.join(_pp_base, "std_types", "library"), "pandapipes/std_types/library"),
         (os.path.join(_pp_base, "properties"), "pandapipes/properties"),
     ]
+
+    for package in _GDAL_PACKAGES:
+        datas += collect_data_files(package, excludes=["**/tests/**"])
 
     # osmnx checks its own version → needs its dist metadata.
     datas += copy_metadata("osmnx")

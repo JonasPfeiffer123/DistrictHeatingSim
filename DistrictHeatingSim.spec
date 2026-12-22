@@ -10,7 +10,7 @@ import sys
 sys.setrecursionlimit(sys.getrecursionlimit() * 5)
 sys.path.insert(0, SPECPATH)  # noqa: F821 - SPECPATH is injected by PyInstaller
 
-from spec_common import ENTRY_SCRIPT, EXCLUDES, HIDDENIMPORTS, get_datas
+from spec_common import ENTRY_SCRIPT, EXCLUDES, HIDDENIMPORTS, drop_unused_qt, get_datas
 
 a = Analysis(
     [ENTRY_SCRIPT],
@@ -24,6 +24,8 @@ a = Analysis(
     excludes=EXCLUDES,
     noarchive=True,
 )
+a.binaries = drop_unused_qt(a.binaries)
+a.datas = drop_unused_qt(a.datas)
 pyz = PYZ(a.pure)
 
 # upx=False on purpose: UPX-packed binaries frequently trigger Windows Defender / AV

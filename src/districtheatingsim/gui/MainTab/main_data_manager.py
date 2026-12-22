@@ -15,7 +15,7 @@ import os
 import shutil
 from typing import Any
 
-from PyQt6.QtCore import QObject, pyqtSignal
+from PySide6.QtCore import QObject, Signal
 
 from districtheatingsim.gui.MainTab.project_structure import DEFAULT_VARIANT_NAME
 from districtheatingsim.utilities.crs_utils import DEFAULT_CRS
@@ -265,9 +265,9 @@ class ProjectFolderManager(QObject):
     :signal project_folder_changed: Emitted when project/variant folder changes (str)
     """
 
-    project_folder_changed = pyqtSignal(str)
-    crs_changed = pyqtSignal(str)  # Emitted when project CRS changes
-    settings_changed = pyqtSignal()  # Emitted when location, climate zone or persons change
+    project_folder_changed = Signal(str)
+    crs_changed = Signal(str)  # Emitted when project CRS changes
+    settings_changed = Signal()  # Emitted when location, climate zone or persons change
 
     def __init__(self, config_manager: ProjectConfigManager | None = None):
         """

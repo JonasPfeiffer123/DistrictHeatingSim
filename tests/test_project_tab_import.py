@@ -70,7 +70,7 @@ def presenter(qapp, tmp_path, monkeypatch):
     """ProjectPresenter on a temporary project; message boxes are recorded."""
     from types import SimpleNamespace
 
-    from PyQt6.QtWidgets import QMessageBox, QTableWidget
+    from PySide6.QtWidgets import QMessageBox, QTableWidget
 
     from districtheatingsim.gui.MainTab.main_data_manager import ProjectConfigManager, ProjectFolderManager
     from districtheatingsim.gui.ProjectTab.project_tab import ProjectModel, ProjectPresenter
@@ -98,13 +98,13 @@ def presenter(qapp, tmp_path, monkeypatch):
 
 
 def _choose_file(monkeypatch, path):
-    from PyQt6.QtWidgets import QFileDialog
+    from PySide6.QtWidgets import QFileDialog
 
     monkeypatch.setattr(QFileDialog, "getOpenFileName", staticmethod(lambda *a, **k: (path, "")))
 
 
 def _answer_question(monkeypatch, events, button):
-    from PyQt6.QtWidgets import QMessageBox
+    from PySide6.QtWidgets import QMessageBox
 
     def question(*args, **kwargs):
         events["question"].append(args[2])
@@ -130,7 +130,7 @@ class TestImportIntoProject:
         assert events["info"] and "1 Gebäude importiert" in events["info"][0]
 
     def test_existing_buildings_are_only_replaced_after_confirmation(self, presenter, tmp_path, monkeypatch):
-        from PyQt6.QtWidgets import QMessageBox
+        from PySide6.QtWidgets import QMessageBox
 
         p, target, events = presenter
         open(target, "w", encoding="utf-8-sig").write(HEADER + "\n" + ROW.replace("Markt 1", "Rathaus") + "\n")
@@ -177,7 +177,7 @@ class TestImportExcelTables:
         assert events["question"] == []
 
     def test_invalid_values_are_shown_before_anything_is_saved(self, presenter, tmp_path, monkeypatch):
-        from PyQt6.QtWidgets import QMessageBox
+        from PySide6.QtWidgets import QMessageBox
 
         p, target, events = presenter
         source = str(tmp_path / "fehler.csv")
@@ -189,7 +189,7 @@ class TestImportExcelTables:
         assert not os.path.exists(target)
 
     def test_unreadable_file_is_reported(self, presenter, tmp_path, monkeypatch):
-        from PyQt6.QtWidgets import QMessageBox
+        from PySide6.QtWidgets import QMessageBox
 
         p, target, events = presenter
         warnings = []

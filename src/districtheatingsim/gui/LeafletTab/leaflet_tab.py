@@ -12,17 +12,16 @@ import json
 import logging
 import os
 import sys
-import tempfile
 import traceback
 
 import geopandas as gpd
 import pandas as pd
-from PyQt6.QtCore import QObject, QUrl, pyqtSignal, pyqtSlot
-from PyQt6.QtGui import QAction
-from PyQt6.QtWebChannel import QWebChannel
-from PyQt6.QtWebEngineCore import QWebEngineSettings
-from PyQt6.QtWebEngineWidgets import QWebEngineView
-from PyQt6.QtWidgets import QFileDialog, QMenuBar, QMessageBox, QProgressBar, QVBoxLayout, QWidget
+from PySide6.QtCore import QObject, QUrl, Signal, Slot
+from PySide6.QtGui import QAction
+from PySide6.QtWebChannel import QWebChannel
+from PySide6.QtWebEngineCore import QWebEngineSettings
+from PySide6.QtWebEngineWidgets import QWebEngineView
+from PySide6.QtWidgets import QFileDialog, QMenuBar, QMessageBox, QProgressBar, QVBoxLayout, QWidget
 from shapely.geometry import Point
 
 from districtheatingsim.geocoding.geocoding import format_geocoding_summary, geocoding_row_notes
@@ -68,9 +67,9 @@ class GeoJsonReceiver(QObject):
     Bridge for receiving GeoJSON data from JavaScript.
     """
 
-    coordinate_picked = pyqtSignal(float, float)
-    polygon_drawn = pyqtSignal(dict)
-    polygon_ready = pyqtSignal()
+    coordinate_picked = Signal(float, float)
+    polygon_drawn = Signal(object)
+    polygon_ready = Signal()
 
     def __init__(self, base_path=""):
         """
@@ -83,7 +82,7 @@ class GeoJsonReceiver(QObject):
         self.base_path = base_path
         self.project_crs = "EPSG:25833"
 
-    @pyqtSlot(str)
+    @Slot(str)
     def sendGeoJSONToPython(self, geojson_str):
         """
         Receive GeoJSON from JavaScript and save to file.
@@ -108,7 +107,7 @@ class GeoJsonReceiver(QObject):
         output_file = "exported_data.geojson"  ### Replace with path dialog
         gdf.to_file(output_file, driver="GeoJSON")
 
-    @pyqtSlot(str)
+    @Slot(str)
     def exportGeoJSON(self, geojsonString):
         """
         Export GeoJSON with file dialog.
@@ -170,7 +169,7 @@ class GeoJsonReceiver(QObject):
             except Exception:
                 pass
 
-    @pyqtSlot(str)
+    @Slot(str)
     def exportUnifiedNetworkGeoJSON(self, geojsonString):
         """
         Export edited network in unified format, preserving protected data.
@@ -204,7 +203,7 @@ class GeoJsonReceiver(QObject):
         except Exception:
             pass
 
-    @pyqtSlot(str, str)
+    @Slot(str, str)
     def saveEditedNetwork(self, geojsonString, filepath):
         """
         Save edited network back to unified GeoJSON file.
@@ -231,7 +230,7 @@ class GeoJsonReceiver(QObject):
         except Exception:
             logger.exception("Fehler beim Speichern des bearbeiteten Wärmenetzes")
 
-    @pyqtSlot(float, float)
+    @Slot(float, float)
     def receiveCoordinateFromMap(self, lat, lon):
         """
         Receive coordinate from map click.
@@ -243,7 +242,7 @@ class GeoJsonReceiver(QObject):
         """
         self.coordinate_picked.emit(lat, lon)
 
-    @pyqtSlot()
+    @Slot()
     def polygonReadyForCapture(self):
         """
         Signal that polygon has been drawn and is ready for capture.
@@ -252,7 +251,7 @@ class GeoJsonReceiver(QObject):
         """
         self.polygon_ready.emit()
 
-    @pyqtSlot(str)
+    @Slot(str)
     def receivePolygonFromMap(self, geojson_str):
         """
         Receive polygon GeoJSON from map drawing.
@@ -334,7 +333,7 @@ class VisualizationPresenter(QObject):
     Presenter mediating between model and view for map visualization.
     """
 
-    layers_imported = pyqtSignal(dict)
+    layers_imported = Signal(object)
 
     def __init__(self, model, view, folder_manager, data_manager, config_manager):
         """
@@ -1144,20 +1143,6 @@ class VisualizationTabView(QWidget):
 
         # Füge das WebView in das Layout ein
         self.main_layout.addWidget(self.web_view)
-
-    def update_map_view(self, map_obj):
-        """
-        Update map view with new data.
-
-        :param map_obj: Map object to display
-        :type map_obj: object
-        """
-        # Verwende eine temporäre Datei für die HTML-Karte, falls es notwendig ist
-        with tempfile.NamedTemporaryFile(suffix=".html", delete=False) as temp_file:
-            temp_file_path = temp_file.name
-            map_obj.save(temp_file_path)
-
-        self.web_view.load(QUrl.fromLocalFile(temp_file_path))
 
     def set_base_path(self, base_path):
         """

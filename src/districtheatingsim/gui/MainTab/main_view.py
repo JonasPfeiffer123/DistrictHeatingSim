@@ -11,9 +11,9 @@ managing UI elements, menu system, theme management, and tab coordination.
 import logging
 import os
 
-from PyQt6.QtCore import Qt, pyqtSlot
-from PyQt6.QtGui import QAction, QFont, QIcon
-from PyQt6.QtWidgets import (
+from PySide6.QtCore import Qt, Slot
+from PySide6.QtGui import QAction, QFont, QIcon
+from PySide6.QtWidgets import (
     QApplication,
     QDialog,
     QFileDialog,
@@ -188,16 +188,7 @@ class HeatSystemDesignGUI(QMainWindow):
             self.folderLabel = QLabel("Kein Projektordner ausgewählt")
             self.layout1.addWidget(self.folderLabel)
 
-            # Connect model signals to view updates for reactive interface
-            # Disconnect first to avoid duplicate connections
-            try:
-                self.folder_manager.project_folder_changed.disconnect(self.update_project_folder_label)
-                self.presenter.folder_manager.project_folder_changed.disconnect(self.restoreDataFilesFromProject)
-            except TypeError:
-                pass  # Connections might not exist yet
-
-            # Connect signals
-            self.folder_manager.project_folder_changed.connect(self.update_project_folder_label)
+            # Runs once (the interface is built once). The presenter already connects the folder label.
             self.presenter.folder_manager.project_folder_changed.connect(self.restoreDataFilesFromProject)
 
     def show_welcome_screen(self) -> None:
@@ -364,7 +355,7 @@ class HeatSystemDesignGUI(QMainWindow):
         if not changes:
             return "continue"
 
-        from PyQt6.QtWidgets import QMessageBox
+        from PySide6.QtWidgets import QMessageBox
 
         # Create custom message box with three options
         msgBox = QMessageBox(self)
@@ -707,7 +698,7 @@ class HeatSystemDesignGUI(QMainWindow):
         except Exception:
             pass
 
-    @pyqtSlot(str)
+    @Slot(str)
     def update_project_folder_label(self, base_path: str) -> None:
         """
         Update project folder status label with current project path.
@@ -1014,7 +1005,7 @@ class HeatSystemDesignGUI(QMainWindow):
         :param duration_ms: Display duration in milliseconds (default: 2000)
         :type duration_ms: int
         """
-        from PyQt6.QtCore import QTimer
+        from PySide6.QtCore import QTimer
 
         # Create and show the message box
         msg_box = QMessageBox(self)

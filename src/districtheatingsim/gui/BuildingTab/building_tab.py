@@ -17,9 +17,9 @@ import pandas as pd
 from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg as FigureCanvas
 from matplotlib.backends.backend_qtagg import NavigationToolbar2QT as NavigationToolbar
 from matplotlib.figure import Figure
-from PyQt6.QtCore import Qt, pyqtSignal
-from PyQt6.QtGui import QAction
-from PyQt6.QtWidgets import (
+from PySide6.QtCore import Qt, Signal
+from PySide6.QtGui import QAction
+from PySide6.QtWidgets import (
     QComboBox,
     QFileDialog,
     QGroupBox,
@@ -485,10 +485,10 @@ class BuildingTabView(QWidget):
     of heat demand profiles.
     """
 
-    load_csv_signal = pyqtSignal()
-    load_json_signal = pyqtSignal()
-    save_json_signal = pyqtSignal()
-    calculate_heat_demand_signal = pyqtSignal()
+    load_csv_signal = Signal()
+    load_json_signal = Signal()
+    save_json_signal = Signal()
+    calculate_heat_demand_signal = Signal()
 
     _CALCULATE_TEXT = "Gebäudelastgänge berechnen"
     _CALCULATING_TEXT = "Gebäudelastgänge werden berechnet …"
@@ -890,7 +890,7 @@ class BuildingTab(QWidget):
 if __name__ == "__main__":
     import sys
 
-    from PyQt6.QtWidgets import QApplication
+    from PySide6.QtWidgets import QApplication
 
     app = QApplication(sys.argv)
     window = BuildingTabView()

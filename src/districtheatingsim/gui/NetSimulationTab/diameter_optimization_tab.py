@@ -6,7 +6,7 @@ UI tab for pipe diameter optimization settings in district heating networks.
 :author: M.Eng. Jonas Pfeiffer
 """
 
-from PyQt6.QtWidgets import QCheckBox, QComboBox, QGroupBox, QHBoxLayout, QLabel, QLineEdit, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QCheckBox, QComboBox, QGroupBox, QHBoxLayout, QLabel, QLineEdit, QVBoxLayout, QWidget
 
 from districtheatingsim.constants import MAX_PRESSURE_LOSS_PA_PER_M
 

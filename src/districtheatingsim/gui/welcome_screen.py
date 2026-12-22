@@ -13,9 +13,9 @@ import webbrowser
 from datetime import datetime
 from pathlib import Path
 
-from PyQt6.QtCore import QEasingCurve, QPropertyAnimation, QRect, Qt, pyqtSignal
-from PyQt6.QtGui import QColor, QFont, QPainter, QPen, QPixmap
-from PyQt6.QtWidgets import (
+from PySide6.QtCore import QEasingCurve, QPropertyAnimation, QRect, Qt, Signal
+from PySide6.QtGui import QColor, QFont, QPainter, QPen, QPixmap
+from PySide6.QtWidgets import (
     QApplication,
     QCheckBox,
     QFileDialog,
@@ -164,7 +164,7 @@ class RecentProjectWidget(QFrame):
        Displays project name, path, and last modification date in clickable frame.
     """
 
-    projectSelected = pyqtSignal(str)  # Signal emitted when project is selected
+    projectSelected = Signal(str)  # Signal emitted when project is selected
 
     def __init__(self, project_path: str, project_info: dict):
         """
@@ -253,9 +253,9 @@ class WelcomeScreen(QWidget):
        Features recent projects display, quick action buttons, documentation links, and clean modern interface.
     """
 
-    projectSelected = pyqtSignal(str)  # Signal when user selects a project
-    newProjectRequested = pyqtSignal()  # Signal when user wants to create new project
-    themeChangeRequested = pyqtSignal(str)  # Signal when user changes theme (light/dark)
+    projectSelected = Signal(str)  # Signal when user selects a project
+    newProjectRequested = Signal()  # Signal when user wants to create new project
+    themeChangeRequested = Signal(str)  # Signal when user changes theme (light/dark)
 
     def __init__(self, config_manager=None):
         """

@@ -11,8 +11,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg as FigureCanvas
 from matplotlib.figure import Figure
-from PyQt6.QtCore import pyqtSignal
-from PyQt6.QtWidgets import QHBoxLayout, QLabel, QLineEdit, QMessageBox, QPushButton, QVBoxLayout, QWidget
+from PySide6.QtCore import Signal
+from PySide6.QtWidgets import QHBoxLayout, QLabel, QLineEdit, QMessageBox, QPushButton, QVBoxLayout, QWidget
 from scipy.interpolate import griddata
 
 
@@ -28,13 +28,13 @@ class SensitivityTab(QWidget):
     A QWidget subclass representing the SensitivityTab.
 
     Attributes:
-        data_added (pyqtSignal): A signal that emits data as an object.
+        data_added (Signal): A signal that emits data as an object.
         data_manager (DataManager): An instance of the DataManager class for managing data.
         parent (QWidget): The parent widget.
         results (dict): A dictionary to store results.
     """
 
-    data_added = pyqtSignal(object)  # Signal, das Daten als Objekt überträgt
+    data_added = Signal(object)  # Signal, das Daten als Objekt überträgt
 
     def __init__(self, data_manager, parent=None):
         """

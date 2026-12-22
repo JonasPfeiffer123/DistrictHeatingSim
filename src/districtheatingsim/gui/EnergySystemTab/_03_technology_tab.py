@@ -13,8 +13,8 @@ import matplotlib.pyplot as plt
 import pandas as pd
 from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg as FigureCanvas
 from matplotlib.figure import Figure
-from PyQt6.QtCore import pyqtSignal
-from PyQt6.QtWidgets import (
+from PySide6.QtCore import Signal
+from PySide6.QtWidgets import (
     QAbstractItemView,
     QDialog,
     QFileDialog,
@@ -79,7 +79,7 @@ class TechnologyTab(QWidget):
         "Thermischer Netzspeicher": 0,
     }
 
-    data_added = pyqtSignal(object)  # Signal, das Daten als Objekt überträgt
+    data_added = Signal(object)  # Signal, das Daten als Objekt überträgt
 
     def __init__(self, data_manager, config_manager, parent=None):
         """

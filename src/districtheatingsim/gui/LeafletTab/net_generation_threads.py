@@ -11,7 +11,7 @@ and geocoding operations to maintain GUI responsiveness.
 import traceback
 
 import geopandas as gpd
-from PyQt6.QtCore import QThread, pyqtSignal
+from PySide6.QtCore import QThread, Signal
 
 from districtheatingsim.geocoding.geocoding import process_data
 from districtheatingsim.net_generation.import_and_create_layers import generate_and_export_layers
@@ -23,8 +23,8 @@ class NetGenerationThread(QThread):
     Thread for generating district heating networks.
     """
 
-    calculation_done = pyqtSignal(object)
-    calculation_error = pyqtSignal(str)
+    calculation_done = Signal(object)
+    calculation_error = Signal(str)
 
     def __init__(self, inputs, base_path):
         """
@@ -100,8 +100,8 @@ class OSMStreetDownloadThread(QThread):
     Thread for downloading OSM street data.
     """
 
-    download_done = pyqtSignal(str)  # Emits filepath when done
-    download_error = pyqtSignal(str)
+    download_done = Signal(str)  # Emits filepath when done
+    download_error = Signal(str)
 
     def __init__(self, download_func, *args, **kwargs):
         """
@@ -145,8 +145,8 @@ class OSMBuildingDownloadThread(QThread):
     Thread for downloading OSM building data.
     """
 
-    download_done = pyqtSignal(str, int)  # Emits filepath and building count when done
-    download_error = pyqtSignal(str)
+    download_done = Signal(str, int)  # Emits filepath and building count when done
+    download_error = Signal(str)
 
     def __init__(self, download_func, *args, **kwargs):
         """
@@ -190,8 +190,8 @@ class FileImportThread(QThread):
     Thread for importing geospatial files.
     """
 
-    calculation_done = pyqtSignal(object)
-    calculation_error = pyqtSignal(str)
+    calculation_done = Signal(object)
+    calculation_error = Signal(str)
 
     def __init__(self, m, filenames, color):
         """
@@ -253,8 +253,8 @@ class GeocodingThread(QThread):
     Thread for geocoding address data.
     """
 
-    calculation_done = pyqtSignal(object)
-    calculation_error = pyqtSignal(str)
+    calculation_done = Signal(object)
+    calculation_error = Signal(str)
 
     def __init__(self, inputfilename, project_crs: str = "EPSG:25833"):
         """
@@ -306,9 +306,9 @@ class GeoJSONToCSVThread(QThread):
     Thread for converting GeoJSON to CSV with reverse geocoding.
     """
 
-    progress_update = pyqtSignal(int, int, str)  # current, total, message
-    calculation_done = pyqtSignal(object)  # summary dict of geojson_to_building_csv (incl. "path")
-    calculation_error = pyqtSignal(str)
+    progress_update = Signal(int, int, str)  # current, total, message
+    calculation_done = Signal(object)  # summary dict of geojson_to_building_csv (incl. "path")
+    calculation_error = Signal(str)
 
     def __init__(
         self,

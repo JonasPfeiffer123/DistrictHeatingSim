@@ -18,8 +18,8 @@ import os
 import stat
 
 import harness as H
-from PyQt6.QtGui import QCloseEvent
-from PyQt6.QtWidgets import QDialog
+from PySide6.QtGui import QCloseEvent
+from PySide6.QtWidgets import QDialog
 
 from districtheatingsim.gui.MainTab.project_structure import create_variant_structure
 

@@ -11,12 +11,13 @@ import json
 import logging
 import os
 
-from PyQt6.QtCore import Qt, QTimer, pyqtSignal
-from PyQt6.QtGui import QAction, QColor, QFileSystemModel
-from PyQt6.QtWidgets import (
+from PySide6.QtCore import Qt, QTimer, Signal
+from PySide6.QtGui import QAction, QColor
+from PySide6.QtWidgets import (
     QComboBox,
     QDialog,
     QFileDialog,
+    QFileSystemModel,
     QFrame,
     QHBoxLayout,
     QHeaderView,
@@ -860,7 +861,7 @@ class ProjectTabView(QWidget):
     """
 
     #: Name of a variant the user double-clicked in the project tree (UT-H8).
-    variantRequested = pyqtSignal(str)
+    variantRequested = Signal(str)
 
     def __init__(self, presenter=None, parent=None):
         """

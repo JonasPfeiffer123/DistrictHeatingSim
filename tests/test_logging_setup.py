@@ -130,3 +130,24 @@ def _offending_calls(path: Path) -> list[str]:
 def test_package_uses_module_loggers_not_print():
     offenders = [hit for path in sorted(SRC.rglob("*.py")) for hit in _offending_calls(path)]
     assert offenders == []
+
+
+def test_no_console_exe_gets_writable_streams(monkeypatch):
+    """Without a console stdout/stderr are None; tqdm (pandapower time series) then failed."""
+    import sys
+
+    from tqdm import tqdm
+
+    from districtheatingsim.DistrictHeatingSim import _replace_missing_streams
+
+    monkeypatch.setattr(sys, "stdout", None)
+    monkeypatch.setattr(sys, "stderr", None)
+    with pytest.raises(AttributeError):
+        tqdm(total=1).close()
+
+    _replace_missing_streams()
+    streams = sys.stdout, sys.stderr
+    with tqdm(total=1) as bar:
+        bar.update(1)
+    for stream in streams:
+        stream.close()

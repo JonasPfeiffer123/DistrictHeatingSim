@@ -18,7 +18,7 @@ This module reproduces that exact-match topology *before* generation and reports
   equal, i.e. the usual root cause after editing — which :func:`snap_network_endpoints`
   can repair by collapsing each cluster onto a single shared coordinate.
 
-It is deliberately PyQt- and geopandas-free (plain coordinate sequences) so it can
+It is deliberately Qt- and geopandas-free (plain coordinate sequences) so it can
 be unit-tested without a display; the Leaflet tab adapts its features to/from here.
 
 :author: M.Eng. Jonas Pfeiffer

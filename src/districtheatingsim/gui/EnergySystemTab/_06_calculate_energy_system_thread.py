@@ -9,7 +9,7 @@ Thread for calculating heat generation mix in district heating simulation, runni
 
 import copy
 
-from PyQt6.QtCore import QThread, pyqtSignal
+from PySide6.QtCore import QThread, Signal
 
 from districtheatingsim.utilities.error_messages import report_error
 
@@ -48,8 +48,8 @@ class CalculateEnergySystemThread(QThread):
     :signal calculation_error: Emitted when error occurs during calculation.
     """
 
-    calculation_done = pyqtSignal(object)
-    calculation_error = pyqtSignal(str)
+    calculation_done = Signal(object)
+    calculation_error = Signal(str)
 
     def __init__(self, energy_system, optimize, weights):
         """

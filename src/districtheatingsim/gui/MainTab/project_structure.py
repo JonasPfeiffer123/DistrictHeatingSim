@@ -2,7 +2,7 @@
 GUI-free helpers for the on-disk district-heating project structure.
 =====================================================================
 
-Deliberately PyQt-free so the variant-folder naming + discovery logic can be
+Deliberately Qt-free so the variant-folder naming + discovery logic can be
 unit-tested without a Qt display, and reused by both the Model
 (``ProjectFolderManager``) and the GUI tabs without import cycles.
 

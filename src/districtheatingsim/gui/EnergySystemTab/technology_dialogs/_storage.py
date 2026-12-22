@@ -6,7 +6,7 @@ sections and a collapsible advanced solver block). Moved verbatim from
 :author: M.Eng. Jonas Pfeiffer
 """
 
-from PyQt6.QtWidgets import (
+from PySide6.QtWidgets import (
     QCheckBox,
     QComboBox,
     QFormLayout,

@@ -10,7 +10,7 @@ array / CSV). AqvaHeat currently has no inputs (empty schema).
 """
 
 import numpy as np
-from PyQt6.QtWidgets import (
+from PySide6.QtWidgets import (
     QFileDialog,
     QFormLayout,
     QLabel,

@@ -42,8 +42,8 @@ def test_net_generation_reexports_resolve_lazily():
 
 _WELCOME_WINDOW = """
 import sys
-from PyQt6 import QtWebEngineWidgets  # as in the entry point: before the QApplication
-from PyQt6.QtWidgets import QApplication
+from PySide6 import QtWebEngineWidgets  # as in the entry point: before the QApplication
+from PySide6.QtWidgets import QApplication
 from districtheatingsim.gui.MainTab.main_data_manager import DataManager, ProjectConfigManager, ProjectFolderManager
 from districtheatingsim.gui.MainTab.main_presenter import HeatSystemPresenter
 from districtheatingsim.gui.MainTab.main_view import HeatSystemDesignGUI

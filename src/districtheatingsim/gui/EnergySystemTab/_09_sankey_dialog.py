@@ -13,9 +13,9 @@ import tempfile
 
 import numpy as np
 import plotly.graph_objects as go
-from PyQt6.QtCore import QUrl
-from PyQt6.QtWebEngineWidgets import QWebEngineView
-from PyQt6.QtWidgets import QApplication, QDialog, QVBoxLayout
+from PySide6.QtCore import QUrl
+from PySide6.QtWebEngineWidgets import QWebEngineView
+from PySide6.QtWidgets import QApplication, QDialog, QVBoxLayout
 
 
 class SankeyDialog(QDialog):

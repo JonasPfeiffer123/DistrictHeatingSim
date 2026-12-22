@@ -148,7 +148,7 @@ class TestCalculationThread:
 
 class TestDialogDefault:
     def test_simplified_is_the_default(self, qapp, tmp_path):
-        from PyQt6.QtWidgets import QWidget
+        from PySide6.QtWidgets import QWidget
 
         from districtheatingsim.gui.MainTab.main_data_manager import ProjectConfigManager
         from districtheatingsim.gui.NetSimulationTab.timeseries_dialog import TimeSeriesCalculationDialog

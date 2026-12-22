@@ -65,12 +65,12 @@ def test_comparison_pies_share_one_legend(qapp):
 
 def test_comparison_is_not_cleared_after_loading(qapp, tmp_path):
     """The reset slot must run before the explorer's reload on a project change."""
-    from PyQt6.QtCore import QObject, pyqtSignal
+    from PySide6.QtCore import QObject, Signal
 
     from districtheatingsim.gui.ComparisonTab import comparison_tab
 
     class Folders(QObject):
-        project_folder_changed = pyqtSignal(str)
+        project_folder_changed = Signal(str)
 
     calls = []
     folders = Folders()
@@ -179,12 +179,12 @@ class TestSensitivity:
         assert price_range(2.0) == ("0", "5")
 
     def test_ranges_follow_the_economic_parameters(self, qapp):
-        from PyQt6.QtCore import QObject, pyqtSignal
+        from PySide6.QtCore import QObject, Signal
 
         from districtheatingsim.gui.EnergySystemTab._08_sensitivity_tab import SensitivityTab
 
         class Folders(QObject):
-            project_folder_changed = pyqtSignal(str)
+            project_folder_changed = Signal(str)
             variant_folder = None
 
         tab = SensitivityTab(Folders())

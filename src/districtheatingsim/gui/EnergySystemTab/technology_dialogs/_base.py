@@ -19,7 +19,7 @@ stays fully hand-written — it is unique, not duplicated, so the schema buys no
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from PyQt6.QtWidgets import (
+from PySide6.QtWidgets import (
     QCheckBox,
     QComboBox,
     QFormLayout,

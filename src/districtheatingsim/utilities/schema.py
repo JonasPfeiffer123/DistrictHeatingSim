@@ -12,7 +12,7 @@ block holding the **schema version** (drives migration) and the **app version**
 * pre-versioning: neither present → schema version ``0``
 
 Deliberately GUI-free and dependency-light (stdlib only) so the domain core
-(``heat_generators``) can use it without dragging in PyQt6 (BACKLOG B5).
+(``heat_generators``) can use it without dragging in PySide6 (BACKLOG B5).
 
 :author: M.Eng. Jonas Pfeiffer
 """

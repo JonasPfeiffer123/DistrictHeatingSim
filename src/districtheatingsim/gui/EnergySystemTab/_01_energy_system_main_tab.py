@@ -11,9 +11,9 @@ import os
 import traceback
 
 import numpy as np
-from PyQt6.QtCore import QEventLoop, pyqtSignal
-from PyQt6.QtGui import QAction
-from PyQt6.QtWidgets import (
+from PySide6.QtCore import QEventLoop, Signal
+from PySide6.QtGui import QAction
+from PySide6.QtWidgets import (
     QComboBox,
     QDialog,
     QFileDialog,
@@ -68,7 +68,7 @@ class EnergySystemTab(QWidget):
     :signal data_added: Signal emitted when new data is added.
     """
 
-    data_added = pyqtSignal(object)  # Signal that transfers data as an object
+    data_added = Signal(object)  # Signal that transfers data as an object
 
     def __init__(self, folder_manager, data_manager, config_manager, parent=None):
         """

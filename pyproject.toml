@@ -20,12 +20,11 @@ classifiers = [
     "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
 ]
 dependencies = [
-    "PyQt6",
-    "PyQt6-WebEngine",
+    "PySide6",
     "matplotlib",
     "pandapipes==0.19.0",
-    "pyslpheat @ git+https://github.com/JonasPfeiffer123/pyslpheat.git@v0.7.0",
-    "thermal-energy-storage-1d @ git+https://github.com/JonasPfeiffer123/thermal-energy-storage-1d.git@v2.1.0",
+    "pyslpheat @ git+https://github.com/JonasPfeiffer123/pyslpheat.git@v0.8.0",
+    "thermal-energy-storage-1d @ git+https://github.com/JonasPfeiffer123/thermal-energy-storage-1d.git@v2.2.0",
     "geopandas",
     "scipy",
     "geopy",
