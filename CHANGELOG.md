@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed results
+- **BDEW heat demand profiles** (pyslpheat 0.7.0, was 0.6.0): public holidays get the Sunday factors
+  (were the Saturday ones), the Sunday hourly factors of `GKO` are corrected, and bakeries (`GBA`) and
+  restaurants (`GGA`) no longer have each other's weekday factors. Annual energy unchanged.
+  With 20 % hot water, subtype 03, 2023 and the Görlitz TRY 2015: annual peak `GBA` −14.6 %, `GGA`
+  −10.5 %, all other commercial types within ±0.4 % (nine holidays change by up to 20 %, `GKO` also on
+  Sundays). `HEF`, `HMF` and VDI 4655 profiles are unchanged. Zittau test district (15 buildings,
+  mixed): peak −0.17 %. Only recalculated heat demands are affected; saved building profiles stay as
+  they are.
+
+### Changed
+- Dependency pandapipes pinned to 0.19.0 (was 0.17.0); reinstall with `pip install -e .`. Results
+  are unchanged (Görlitz, static and sliding supply temperature, 48–72 h in winter and summer: same
+  pipe sizes, KPIs and pump results identical). New: pandapipes warns when the water temperature at a
+  junction exceeds the boiling point.
+
 ## [2.1.0] - 2026-11-16
 
 Dependency update (pandapipes 0.17, pyslpheat 0.6 with corrected BDEW profiles,

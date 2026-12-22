@@ -1518,7 +1518,11 @@ storage step) — both tags point at the commits verified here (bit-identical re
 changes hour by hour, annual energy unchanged, peaks −30 … +14 % by profile type; VDI 4655
 bit-identical; Görlitz recalculated: peak 1933 → 1463 kW, 23 of 68 pipes one size smaller) and
 **`pandapipes==0.17.0`** (was 0.14.0; results within solver tolerance, see CHANGELOG; time series
-~40 % slower, see G2). TES stays at v2.1.0 (no newer tag). Consequences: keep the install
+~40 % slower, see G2). TES stays at v2.1.0 (no newer tag).
+**2026-12-22: `pandapipes==0.19.0`** (was 0.17.0; Görlitz, 3 configurations: KPIs and pump results
+identical, run time unchanged) and **`pyslpheat@v0.7.0`** (BDEW holidays, `GKO` Sundays, `GBA`/`GGA`
+weekday factors; peaks `GBA` −14.6 %, `GGA` −10.5 %, other types ±0.4 %; HEF/HMF/VDI 4655
+identical). Consequences: keep the install
 docs on the GitHub/git-URL path and drop any bare `pip install districtheatingsim` PyPI hint
 (F5: `index.rst:91`). Revisit only if PyPI distribution is wanted later (then publish both deps).
 ### F2. No console/GUI entry point (fixed 2026-06-16)
