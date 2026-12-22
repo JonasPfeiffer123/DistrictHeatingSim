@@ -173,3 +173,6 @@ cache/
 CLAUDE.md
 # GUI end-to-end harness output (tests/e2e/harness.py)
 tests/e2e/_work/
+
+# Optional address data set (github.com/heatbrAIn/deutsche-adressen, 383 MB): local only
+/adresskoordinaten_*
