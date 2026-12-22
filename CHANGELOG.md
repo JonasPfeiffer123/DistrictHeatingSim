@@ -23,6 +23,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   pipe sizes, KPIs and pump results identical). New: pandapipes warns when the water temperature at a
   junction exceeds the boiling point.
 
+### Removed
+- Dependency folium: nothing imported it (the map uses the bundled Leaflet).
+
 ## [2.1.0] - 2026-11-16
 
 Dependency update (pandapipes 0.17, pyslpheat 0.6 with corrected BDEW profiles,

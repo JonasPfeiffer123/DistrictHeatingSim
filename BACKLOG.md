@@ -2479,6 +2479,60 @@ the fonts at the display DPI and cuts labels off. **Seen in the screenshots, not
 "Erweiterte OSMnx-Einstellungen" in the network generation dialog is nearly invisible (light text on
 a light background); the plant schematic draws "Speicher 1" over the "Vorlauf" label.
 
+## I. Planned (2026-12-22)
+### I1. PyQt6 → PySide6 (planned; prerequisite for a license other than the GPL)
+PyQt6 and PyQt6-WebEngine are the only GPL runtime dependencies; PySide6 is available under the LGPL-3.0.
+The app uses QtCore, QtGui, QtWidgets, QtWebChannel, QtWebEngineCore and QtWebEngineWidgets, none of
+which is GPL-only.
+
+**Trial (throw-away copy, PySide6 6.12.1, PyQt6 blocked):** after a text replacement
+(`PyQt6` → `PySide6`, `pyqtSignal`/`pyqtSlot` → `Signal`/`Slot`) plus one moved import, all tests pass.
+The real `map.html` loads, and the web channel works from JavaScript to Python (`float`, `str` with
+umlauts, no argument).
+
+**Differences found:**
+- `QFileSystemModel` is in `QtWidgets`, not `QtGui` (`project_tab.py`, `test_german_texts.py`).
+- `Signal(dict)` converts its argument: the receiver gets a copy, and a dict with non-string keys
+  arrives **empty**, with only a message on stderr. Three signals are declared that way
+  (`accepted_inputs`, `polygon_drawn`, `layers_imported`) → `Signal(object)`, like `Signal(list)` in
+  `comparison_tab.py`.
+- `runJavaScript` callbacks: strings and numbers arrive, `null` and objects arrive as `''`. The app's
+  only callback (`osm_dialogs_base.getCapturedPolygonFromMap`) returns a JSON string and treats `''`
+  as "no polygon". The e2e harness (`map_layer_names`) returns an array → use `JSON.stringify`.
+
+**Steps** (branch `refactor/pyside6`, one commit each):
+1. While still on PyQt6: the three dict signals and the list signal to `Signal(object)`; harness results
+   as JSON; remove the dead `VisualizationTabView.update_map_view` (left over from folium).
+2. Add a test that loads the real map page and calls the web channel, so the bridge is covered in CI.
+3. Switch: imports and signal names in `src` (49 files) and `tests` (20), the moved import,
+   `pyproject.toml` (`PySide6` instead of the two PyQt6 packages), `PYTEST_QT_API` in `conftest.py`,
+   the CI comments, README.
+4. PyInstaller: `EXCLUDES` in `spec_common.py` (exclude `PyQt6`, no longer `PySide6`), check the
+   Qt translations and `QtWebEngineProcess`, keep GPL-only Qt modules (Charts, Data Visualization,
+   Graphs, Virtual Keyboard) out of the bundle; update the build guide. Not tried yet.
+5. Acceptance: full tests on Windows and Linux CI, e2e scenarios, and by hand in the exe: map
+   (draw, edit, save, pick coordinates), pipe click in the network plot, cancelling running
+   calculations, closing the app, German dialogs, dark theme.
+6. License change as a separate commit and release: `LICENSE`, `pyproject.toml` (license, classifier),
+   README, `docs/`, license texts of Qt/PySide6 in the exe. Released versions stay under the GPL.
+
+Open: the new license.
+
+### I2. Offline geocoding with the German address data set (idea, optional)
+[heatbrAIn/deutsche-adressen](https://github.com/heatbrAIn/deutsche-adressen): 22.7 million address
+points for all of Germany (basemap.de), CC BY 4.0, one GeoParquet file (383 MB). A local copy in the
+repository root is ignored by git (`/adresskoordinaten_*`).
+- Reading one municipality takes 0.04 s by `gmdschl` and about 1 s by name (`gmd`); measured for Zittau
+  (6 723 addresses) and Görlitz (10 119). `pyarrow` is already a dependency.
+- Use it when the file is present, Nominatim otherwise and for addresses without a match: forward
+  (`geocoding.py`) and reverse (nearest address point in `building_csv.py`, which now is throttled to
+  one request per second).
+- To solve: spelling (`Str.`/`Straße`, `4a` = `hnr` + `adz`), `ort` versus `gmd`, the same street in
+  several districts (no postal code in the data → report as ambiguous, do not guess), a configurable
+  file path, attribution in the app and README.
+
+---
+
 ## Suggested order
 **Done 2026-06:** A1 (test suite + CI + full ruff sweep incl. GUI, gating), B1
 (`_04_technology_dialogs`, `osm_dialogs`, `interactive_network_plot`/B3), B5, C2

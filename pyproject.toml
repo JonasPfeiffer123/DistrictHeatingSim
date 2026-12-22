@@ -27,7 +27,6 @@ dependencies = [
     "pyslpheat @ git+https://github.com/JonasPfeiffer123/pyslpheat.git@v0.7.0",
     "thermal-energy-storage-1d @ git+https://github.com/JonasPfeiffer123/thermal-energy-storage-1d.git@v2.1.0",
     "geopandas",
-    "folium",
     "scipy",
     "geopy",
     "overpy",
