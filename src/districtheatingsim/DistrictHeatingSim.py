@@ -28,8 +28,25 @@ Architecture:
 """
 
 import logging
+import os
 import sys
 import warnings
+
+
+def _replace_missing_streams():
+    """
+    Give the no-console exe a stdout and stderr that discard everything.
+
+    There both are ``None``, and third-party code that writes to them fails, e.g. the progress bar
+    (tqdm) of the pandapower time series: "'NoneType' object has no attribute 'write'".
+    """
+    for name in ("stdout", "stderr"):
+        if getattr(sys, name) is None:
+            setattr(sys, name, open(os.devnull, "w", encoding="utf-8"))  # noqa: SIM115 - open until exit
+
+
+# At import time, so that it also applies to the worker processes of the parallel time series.
+_replace_missing_streams()
 
 # Filter must precede the heavy PySide6/GUI imports to suppress their import-time
 # DeprecationWarnings, so these imports are intentionally below it (noqa: E402).
@@ -65,7 +82,7 @@ def _configure_stdio_encoding():
         try:
             stream.reconfigure(encoding="utf-8", errors="backslashreplace")
         except (AttributeError, ValueError):
-            # Stream is None (frozen no-console build) or not reconfigurable.
+            # Stream is not reconfigurable (e.g. replaced by a test runner).
             pass
 
 

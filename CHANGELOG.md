@@ -26,6 +26,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The GUI uses PySide6 instead of PyQt6 (BACKLOG I1). Reinstall with `pip install -e .`; the packages
   `PyQt6` and `PyQt6-WebEngine` are no longer needed and can be uninstalled.
 
+### Fixed
+- **Windows exe:** GeoJSON files could not be read ("GDAL DLL could not be found"), e.g. when opening the
+  network generation; compiled modules of pyogrio and rasterio were missing in the bundle.
+- **Windows exe without console:** every detailed network time series failed with "'NoneType' object has
+  no attribute 'write'", because the progress bar of pandapower had no output stream.
+
 ### Removed
 - Dependency folium: nothing imported it (the map uses the bundled Leaflet).
 

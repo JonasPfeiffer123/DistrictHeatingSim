@@ -110,8 +110,9 @@ unsuitable here (slow startup, temp extraction, awkward with large bundled data)
   automatically.
 - **`file_paths.json`** in the several locations the app may look for it.
 - **pandapipes std-types + properties** resolved dynamically from the installed
-  pandapipes (`std_types/library` carries the **ISOPLUS** catalog the 0.14 net model
+  pandapipes (`std_types/library` carries the **ISOPLUS** catalog the net model
   needs) — no hardcoded site-packages path.
+- **`pyogrio` and `rasterio` GDAL/PROJ data**; their submodules are in `HIDDENIMPORTS`.
 - **osmnx metadata** via `copy_metadata('osmnx')` (osmnx checks its own version).
 - **`pyslpheat` and `thermal_energy_storage_model` data** via `collect_data_files(...)`.
   This is essential: these GitHub dependencies ship non-`.py` data (pyslpheat's BDEW/VDI
@@ -121,6 +122,11 @@ unsuitable here (slow startup, temp extraction, awkward with large bundled data)
 `spec_common.HIDDENIMPORTS` lists imports PyInstaller's static analysis cannot find
 (osmnx 2.x submodules, scipy C-extension submodules, rtree, CoolProp, the Qt-Agg
 matplotlib backend, …). `EXCLUDES` drops `PyQt5` / `PyQt6` / `PySide2` / `tkinter`.
+
+`spec_common.drop_unused_qt()` keeps only the Qt libraries in `QT_LIBRARIES`. PyInstaller would add the
+whole QML module tree, with libraries that are only available under the GPL or a commercial license
+(Charts, Data Visualization, Graphs, Quick 3D, Virtual Keyboard). If the exe misses a Qt library after
+a Qt update, check its license before adding it.
 
 The geospatial stack is further covered by `hooks/hook-{fiona,geopandas,pyproj,shapely}.py`.
 
@@ -163,6 +169,9 @@ data was not bundled. Confirm `spec_common.get_datas()` still calls
 **`AttributeError: 'COLLECT' object has no attribute 'datas'`** — a pre-6.5 pattern;
 the specs already pass all datas into `COLLECT(...)` directly, which is correct for 6.5+.
 
+**Runtime: "GDAL DLL could not be found"** — usually a missing `pyogrio` submodule, not a missing DLL
+(pyogrio reports every import error that way). Confirm that `pyogrio/_geometry.pyd` is in `_internal`.
+
 **Slow startup** — normal for `--onedir` with the bundled ~55 MB example project; remove
 `project_data/` from the dist if a leaner package is wanted.
 
@@ -180,5 +189,5 @@ the specs already pass all datas into `COLLECT(...)` directly, which is correct 
 
 ---
 
-**Last updated:** 2026-06-17 · **PyInstaller:** 6.5.0 · **Python:** 3.11.9 ·
-**Architecture:** Windows 64-bit, `--onedir` · **pandapipes:** 0.14
+**Last updated:** 2026-12-22 · **PyInstaller:** 6.22.3 · **Python:** 3.12.10 ·
+**Architecture:** Windows 64-bit, `--onedir` · **pandapipes:** 0.19 · **PySide6:** 6.12.1
