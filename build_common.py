@@ -6,14 +6,18 @@ entry scripts only differ in which spec they build and their console messages.
 """
 
 import os
+import re
 import shutil
 import subprocess
 import sys
+import sysconfig
 from datetime import datetime
+from importlib import metadata
 from pathlib import Path
 
 DIST_ROOT = os.path.join("dist", "DistrictHeatingSim")
 _INTERNAL = os.path.join(DIST_ROOT, "_internal")
+REPO_ROOT = Path(__file__).resolve().parent
 
 # Folders that must be reachable/editable by the user → lifted out of _internal post-build.
 USER_DATA_FOLDERS = ["data", "project_data", "images", "leaflet"]
@@ -121,9 +125,83 @@ def move_user_data_outside():
         print(f"  [OK] Moved {moved} user-data folder(s) to root level")
 
 
+def _license_name(meta):
+    """License of a package from its metadata: SPDX expression, else classifiers, else the free-text field."""
+    classifiers = [c.split(" :: ")[-1] for c in meta.get_all("Classifier", []) if c.startswith("License ::")]
+    text = (meta.get("License") or "").strip().split("\n")[0]
+    return meta.get("License-Expression") or "; ".join(classifiers) or text or "see license text"
+
+
+def collect_licenses(dist_root=DIST_ROOT):
+    """
+    Put the license texts of the app, Python and every bundled package into ``<dist_root>/licenses``.
+
+    A package counts as bundled if one of its top-level modules is in ``_internal``.
+    ``PACKAGES.txt`` lists the bundled packages with version and license.
+
+    :returns: Names of the bundled packages without a license file (named on the console).
+    """
+    root = Path(dist_root)
+    bundled = {entry.name.split(".")[0] for entry in (root / "_internal").iterdir()}
+    target = root / "licenses"
+    if target.exists():
+        shutil.rmtree(target)
+    shutil.copytree(REPO_ROOT / "licenses", target)
+    for name in ("LICENSE", "THIRD_PARTY_NOTICES.md"):
+        shutil.copy2(REPO_ROOT / name, root / name)
+
+    python_license = next(
+        (
+            p
+            for p in (Path(sys.base_prefix) / "LICENSE.txt", Path(sysconfig.get_path("stdlib")) / "LICENSE.txt")
+            if p.exists()
+        ),
+        None,
+    )
+    if python_license:
+        shutil.copy2(python_license, target / "Python.txt")
+
+    lines, missing = [f"Python {sys.version.split()[0]}: PSF-2.0"], []
+    for dist in sorted(metadata.distributions(), key=lambda d: d.metadata["Name"].lower()):
+        name, files = dist.metadata["Name"], dist.files or []
+        if name.lower() == "districtheatingsim":
+            continue
+        modules = {
+            f.parts[0].split(".")[0] for f in files if not f.parts[0].endswith((".dist-info", ".egg-info", ".."))
+        }
+        if not modules & bundled:
+            continue
+        license_name = _license_name(dist.metadata)
+        lines.append(f"{name} {dist.version}: {license_name}")
+        if re.search(r"General Public|\bA?GPL", license_name) and not re.search(r"Lesser|LGPL", license_name):
+            print(f"  [WARN] {name} is only available under the GPL: exclude it from the bundle")
+        # PySide6 ships only the commercial license text, which does not apply here (LGPL, see licenses/)
+        texts = [
+            f
+            for f in files
+            if (re.search(r"licen[cs]e|copying|notice", f.name, re.IGNORECASE) or "licenses" in f.parts[1:-1])
+            and f.suffix not in (".py", ".pyc", ".json")
+            and "Qt-Commercial" not in f.name
+        ]
+        for text in texts:
+            destination = target / f"{name}-{dist.version}" / Path(*[p for p in text.parts if p != ".."])
+            if text.locate().is_file():
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(text.locate(), destination)
+        if not texts and "LGPL-3.0" not in license_name:  # PySide6: text in licenses/
+            missing.append(name)
+    (target / "PACKAGES.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"  [OK] Licenses of {len(lines)} components collected")
+    if missing:
+        print(f"  [WARN] No license file in: {', '.join(missing)}")
+    return missing
+
+
 def post_build():
-    """Run both post-build steps: drop device-specific files, lift user data out of _internal."""
+    """Run the post-build steps: drop device-specific files, lift user data out, add the license texts."""
     print("\nCleaning up device-specific files...")
     cleanup_device_specific_files()
     print("\nMoving user-accessible data out of _internal...")
     move_user_data_outside()
+    print("\nCollecting license texts...")
+    collect_licenses()

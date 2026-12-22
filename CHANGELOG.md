@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### License
+- **DistrictHeatingSim is now licensed under the MIT License** (was GPL-3.0). Possible since the GUI uses
+  PySide6 (LGPL-3.0) instead of PyQt6. Releases up to and including 2.1.0 stay under the GPL-3.0.
+- New `THIRD_PARTY_NOTICES.md` and `licenses/`. The Windows program now contains the license texts of all
+  bundled packages (folder `licenses` next to the exe).
+
 ### Changed results
 - **VDI 4655 heat demand profiles** (pyslpheat 0.8.0): Sundays and public holidays get the Sunday type
   days (were Saturdays and holidays), days are cloudy from 5/8 cloud cover (was 4/8), and several

@@ -341,7 +341,12 @@ of these buildings.
 
 ## License
 
-DistrictHeatingSim is licensed under the GPL v3 License. See the `LICENSE` file for more details.
+DistrictHeatingSim is licensed under the [MIT License](LICENSE). Releases up to and including 2.1.0 were
+published under the GPL-3.0.
+
+Third-party components and data keep their own licenses, among them Qt/PySide6 (LGPL-3.0); see
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and
+[Data Sources and Licenses](#data-sources-and-licenses).
 
 ## Funding Notice
 
