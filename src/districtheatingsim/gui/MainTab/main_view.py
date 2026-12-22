@@ -188,16 +188,7 @@ class HeatSystemDesignGUI(QMainWindow):
             self.folderLabel = QLabel("Kein Projektordner ausgewählt")
             self.layout1.addWidget(self.folderLabel)
 
-            # Connect model signals to view updates for reactive interface
-            # Disconnect first to avoid duplicate connections
-            try:
-                self.folder_manager.project_folder_changed.disconnect(self.update_project_folder_label)
-                self.presenter.folder_manager.project_folder_changed.disconnect(self.restoreDataFilesFromProject)
-            except TypeError:
-                pass  # Connections might not exist yet
-
-            # Connect signals
-            self.folder_manager.project_folder_changed.connect(self.update_project_folder_label)
+            # Runs once (the interface is built once). The presenter already connects the folder label.
             self.presenter.folder_manager.project_folder_changed.connect(self.restoreDataFilesFromProject)
 
     def show_welcome_screen(self) -> None:

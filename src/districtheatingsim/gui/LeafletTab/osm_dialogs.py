@@ -788,7 +788,7 @@ class OSMBuildingQueryDialog(OSMDownloadDialogBase):
             and hasattr(self.visualization_tab, "view")
             and hasattr(self.visualization_tab.view, "geoJsonReceiver")
         ):
-            self.visualization_tab.view.geoJsonReceiver.polygon_ready.connect(self.onPolygonReady)
+            self._connect_polygon_ready()
 
     def toggleAreaType(self):
         """

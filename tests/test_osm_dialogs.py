@@ -133,3 +133,24 @@ class TestHighwayFilter:
         # default filter therefore covers unclassified but not track
         assert "unclassified" in d.custom_filter
         assert "track" not in d.custom_filter
+
+
+def test_drawing_again_does_not_connect_the_polygon_signal_twice(qapp):
+    from types import SimpleNamespace
+
+    from districtheatingsim.gui.LeafletTab.leaflet_tab import GeoJsonReceiver
+    from districtheatingsim.gui.LeafletTab.osm_dialogs_base import OSMDownloadDialogBase
+
+    calls = []
+
+    class Dialog(OSMDownloadDialogBase):
+        def onPolygonReady(self):
+            calls.append(1)
+
+    receiver = GeoJsonReceiver()
+    tab = SimpleNamespace(view=SimpleNamespace(geoJsonReceiver=receiver))
+    dialog = Dialog("", None, None, None, visualization_tab=tab)
+    assert dialog._begin_polygon_capture()
+    assert dialog._begin_polygon_capture()
+    receiver.polygon_ready.emit()
+    assert calls == [1]

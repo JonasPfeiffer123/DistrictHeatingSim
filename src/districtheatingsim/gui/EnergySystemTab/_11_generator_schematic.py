@@ -988,7 +988,8 @@ class ComponentItem(QGraphicsItem):
         self.geometry = geometry  # The geometry is now passed in from the scene
         self.flow_line_color = flow_line_color
         self.return_line_color = return_line_color
-        self.shape = SchematicScene.OBJECTS[item_type]["shape"]  # Get the shape type from OBJECTS
+        # Not "self.shape": that hides QGraphicsItem.shape(), which Qt calls for collision checks
+        self.shape_type = SchematicScene.OBJECTS[item_type]["shape"]
         self.setPos(position)
 
         # Set the flags for interaction
@@ -1017,11 +1018,11 @@ class ComponentItem(QGraphicsItem):
             painter.setPen(QPen(Qt.GlobalColor.black, 1))  # Dünner schwarzer Rahmen
 
         # Drawing based on the shape type
-        if self.shape == "circle":
+        if self.shape_type == "circle":
             painter.drawEllipse(self.boundingRect())
-        elif self.shape == "rect":
+        elif self.shape_type == "rect":
             painter.drawRect(self.boundingRect())
-        elif self.shape == "ellipse":
+        elif self.shape_type == "ellipse":
             painter.drawEllipse(self.boundingRect())  # You can add more custom shapes here
         else:
             painter.drawRect(self.boundingRect())  # Fallback: draw rectangle by default

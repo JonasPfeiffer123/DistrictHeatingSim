@@ -2500,6 +2500,18 @@ umlauts, no argument).
   only callback (`osm_dialogs_base.getCapturedPolygonFromMap`) returns a JSON string and treats `''`
   as "no polygon". The e2e harness (`map_layer_names`) returns an array → use `JSON.stringify`.
 
+- Instance attributes hide overridable Qt methods: `ComponentItem.shape = "rect"` in the generator
+  schematic broke `QGraphicsItem.shape()` (`TypeError` as soon as a pipe was placed next to a second
+  component). Found by the e2e scenarios, not by the tests; renamed to `shape_type`, new
+  `tests/test_schematic_scene.py`. All Qt subclasses in `src` were scanned: no other case (`layout`,
+  `parent` and `path` are not virtual).
+- `disconnect()` of a signal that is not connected warns instead of raising `TypeError` → the two
+  "disconnect first" blocks (`main_view.py`, `osm_dialogs_base.py`) now connect only once.
+
+**Checked on PySide6 after step 3 (Windows):** full tests without PyQt6 installed; e2e scenarios P0, P1 (load
+profiles, hydraulics, energy, outdated) and robustness (all but `osm_server_down`) without an unhandled
+exception, on a copy of the Zittau project.
+
 **Steps** (branch `refactor/pyside6`, one commit each):
 1. **Done.** While still on PyQt6: the three dict signals and the list signal to `Signal(object)`; harness results
    as JSON; remove the dead `VisualizationTabView.update_map_view` (left over from folium).
