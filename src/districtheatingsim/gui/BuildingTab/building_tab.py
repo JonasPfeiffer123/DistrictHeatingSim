@@ -64,6 +64,8 @@ from districtheatingsim.utilities.schema import check_version
 
 logger = logging.getLogger(__name__)
 
+_MAX_LISTED_NOTES = 15
+
 
 class BuildingModel:
     """
@@ -425,11 +427,20 @@ class BuildingPresenter:
         self.view.populate_building_combobox(self.model.results)
         self.view.plot(self.model.results)
 
+        notes = ""
+        if outcome.notes:
+            for note in outcome.notes:
+                logger.warning(note)
+            more = len(outcome.notes) - _MAX_LISTED_NOTES
+            notes = "\n\nBitte prüfen:\n" + "\n".join(outcome.notes[:_MAX_LISTED_NOTES])
+            notes += f"\n… und {more} weitere (siehe Logdatei)." if more > 0 else ""
+
         if outcome.save_error:
-            self.view.show_error_message("Fehler", outcome.save_error)
+            self.view.show_error_message("Fehler", outcome.save_error + notes)
         else:
             self.view.show_message(
-                "Erfolg", f"Berechnung der Gebäudelastgänge abgeschlossen und in {outcome.json_path} gespeichert."
+                "Erfolg",
+                f"Berechnung der Gebäudelastgänge abgeschlossen und in {outcome.json_path} gespeichert.{notes}",
             )
 
     def _on_heat_demand_error(self, message):

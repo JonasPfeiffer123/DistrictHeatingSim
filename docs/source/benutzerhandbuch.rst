@@ -129,6 +129,22 @@ Optional sind ``Subtyp``, ``Typ_Heizflächen`` (HK = Heizkörper, FBH = Fußbode
 BDEW-Profile ``Heizgrenztemperatur``, ``Heizexponent`` und ``P_max``. Nach dem Geocoding kommen
 die Koordinaten ``UTM_X`` und ``UTM_Y`` hinzu.
 
+**Heizlast P_max.** ``P_max`` ist die Norm-Heizlast des Gebäudes nach DIN EN 12831 in kW: die Leistung
+der Raumheizung *ohne Warmwasser*, als Tagesmittel bei der ``Normaußentemperatur``. Die Kesselleistung
+gehört nicht hierher. Der Jahreswärmebedarf bleibt gleich, eine höhere Heizlast verschiebt ihn aber in
+die kalten Tage. Die höchste Stundenleistung im Lastgang liegt meist über ``P_max``, weil die Last im
+Tagesverlauf schwankt und das Warmwasser hinzukommt. Beispiel (``HMF``, 100 MWh/a, 20 % Warmwasser,
+−15 °C, Wetterdaten Görlitz): ohne ``P_max`` beträgt die Jahresspitze 32 kW, mit ``P_max`` = 40 kW
+sind es 49 kW.
+
+* Leer oder 0: Der Lastgang folgt allein aus Jahreswärmebedarf und Gebäudetyp.
+* Kann ``P_max`` mit dem Jahreswärmebedarf nicht erreicht werden, bricht die Berechnung ab und nennt
+  die betroffenen Gebäude.
+* Ergeben sich weniger als 1000 oder mehr als 4000 Vollbenutzungsstunden der Heizung (Heizwärme
+  geteilt durch ``P_max``), rechnet das Programm und weist danach darauf hin. Die Grenzen sind
+  Erfahrungswerte, keine Normwerte.
+* Bei VDI 4655 (``EFH``, ``MFH``) wirkt ``P_max`` nicht; auch darauf weist das Programm hin.
+
 **Gebäudetypen.** Ein Projekt rechnet mit *einem* Verfahren:
 
 * **BDEW** (Standardlastprofile) für gemischte Quartiere: ``HEF`` Einfamilienhaus, ``HMF``

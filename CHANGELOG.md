@@ -8,6 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed results
+- **`P_max` of the building CSV takes effect** (BDEW). It was read but ignored. It is now the design heat
+  load (DIN EN 12831): space heating without hot water, daily mean at `Normaußentemperatur`. Annual energy
+  unchanged. `HMF03`, 100 MWh/a, 20 % hot water, −15 °C, 2023 and the Görlitz TRY 2015: annual peak 32.2 kW
+  without `P_max`, 48.9 kW with 40 kW, 67.4 kW with 60 kW. Values that cannot be met with the annual demand
+  stop the calculation with a message naming the buildings; implausible ones (under 1000 or over 4000
+  full-load hours of the heating) and `P_max` in VDI 4655 projects are reported after it. Empty or 0 means
+  not given; profiles without `P_max` are unchanged. Only recalculated heat demands are affected.
 - **VDI 4655 heat demand profiles** (pyslpheat 0.8.0): Sundays and public holidays get the Sunday type
   days (were Saturdays and holidays), days are cloudy from 5/8 cloud cover (was 4/8), and several
   transcription errors in the factors are corrected. Annual energy unchanged. With 20 % hot water, 2
@@ -38,6 +45,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `PyQt6` and `PyQt6-WebEngine` are no longer needed and can be uninstalled.
 
 ### Fixed
+- **CSV import:** columns named `p_nenn`, `maxleistung` or `max_leistung` (often the boiler power) are no
+  longer assigned to `P_max` automatically; `Heizlast` and `Normheizlast` are.
 - **Windows exe:** GeoJSON files could not be read ("GDAL DLL could not be found"), e.g. when opening the
   network generation; compiled modules of pyogrio and rasterio were missing in the bundle.
 - **Windows exe without console:** every detailed network time series failed with "'NoneType' object has

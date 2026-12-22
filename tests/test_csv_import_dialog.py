@@ -119,8 +119,18 @@ class TestValidation:
         table = pd.concat([_buildings(), _buildings(Gebäudetyp="EFH")], ignore_index=True)
         assert any("gemischt" in p for p in validate_buildings(prepare_buildings(table)))
 
+    def test_negative_design_load_is_reported(self):
+        assert validate_buildings(prepare_buildings(_buildings(P_max="40,5"))) == []
+        assert validate_buildings(prepare_buildings(_buildings(P_max="-5"))) == [
+            "Zeile 2: Heizlast P_max [kW] -5 darf nicht negativ sein."
+        ]
+
 
 class TestMappingSuggestions:
+    def test_design_load_is_not_the_boiler_power(self):
+        assert _suggest_mapping("P_max", ["Heizlast"]) == "Heizlast"
+        assert _suggest_mapping("P_max", ["P_nenn", "Maxleistung", "Max_Leistung"]) == ""
+
     def test_short_names_only_match_exactly_or_by_alias(self):
         assert _suggest_mapping("Gebäudetyp", ["Typ"]) == "Typ"
         assert _suggest_mapping("Subtyp", ["Typ"]) == ""

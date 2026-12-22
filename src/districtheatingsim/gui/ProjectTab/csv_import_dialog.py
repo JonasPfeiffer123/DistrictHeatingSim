@@ -70,7 +70,14 @@ TARGET_COLUMNS: list[tuple[str, str, bool, str, str]] = [
         "Optional BDEW – Temperatur, ab der nicht mehr geheizt wird (~15 °C)",
     ),
     ("Heizexponent", "Heizexponent", False, "", "Optional BDEW – Formparameter der Lastkurve (Standard 1.0)"),
-    ("P_max", "P_max [kW]", False, "", "Optional BDEW – maximale Wärmeleistung in kW"),
+    (
+        "P_max",
+        "Heizlast P_max [kW]",
+        False,
+        "",
+        "Optional, nur BDEW – Norm-Heizlast nach DIN EN 12831 in kW: Raumheizung ohne Warmwasser, "
+        "Tagesmittel bei Normaußentemperatur (keine Kesselleistung)",
+    ),
 ]
 
 # Known alternative names for auto-mapping (lower-case keys)
@@ -127,7 +134,16 @@ _ALIASES: dict[str, list[str]] = {
     ],
     "heizgrenztemperatur": ["heating_limit_temp", "heizgrenze", "t_heizgrenze"],
     "heizexponent": ["heating_exponent", "exponent"],
-    "p_max": ["peak_design_kw", "maxleistung", "max_leistung", "p_nenn", "p_max_kw"],
+    # No boiler or peak power ("p_nenn", "maxleistung"): P_max is the design heat load
+    "p_max": [
+        "peak_design_kw",
+        "p_max_kw",
+        "heizlast",
+        "heizlast_kw",
+        "normheizlast",
+        "norm-heizlast",
+        "norm_heizlast",
+    ],
 }
 
 # House-number columns, appended to the street for "Adresse" (lower-case)
@@ -237,8 +253,8 @@ def validate_buildings(table: pd.DataFrame) -> list[str]:
     """
     Values of a prepared building table that the heat-demand calculation would reject.
 
-    Checked: required numbers present and numeric, WW share between 0 and 1, known building
-    types, VDI 4655 and BDEW types not mixed. Line numbers count the header as line 1.
+    Checked: required numbers present and numeric, WW share between 0 and 1, P_max not negative, known
+    building types, VDI 4655 and BDEW types not mixed. Line numbers count the header as line 1.
 
     :return: One German message per problem (empty if the table is fine).
     """
@@ -269,6 +285,8 @@ def validate_buildings(table: pd.DataFrame) -> list[str]:
                 continue
             if column == "WW_Anteil" and not 0 <= number <= 1:
                 problems.append(f"Zeile {line}: {labels[column]} {value} liegt nicht zwischen 0 und 1.")
+            if column == "P_max" and number < 0:
+                problems.append(f"Zeile {line}: {labels[column]} {value} darf nicht negativ sein.")
         if "Gebäudetyp" in table.columns:
             building_type = str(row["Gebäudetyp"]).strip()
             if building_type not in known_types:

@@ -17,7 +17,10 @@ from PySide6.QtCore import QThread, Signal
 
 from districtheatingsim.gui.utilities import convert_to_serializable
 from districtheatingsim.heat_requirement.building_profiles_io import write_building_profiles
-from districtheatingsim.heat_requirement.heat_requirement_calculation_csv import generate_profiles_from_csv
+from districtheatingsim.heat_requirement.heat_requirement_calculation_csv import (
+    design_load_notes,
+    generate_profiles_from_csv,
+)
 from districtheatingsim.utilities.error_messages import report_error
 from districtheatingsim.utilities.project_location import DEFAULT_CLIMATE_ZONE, DEFAULT_PERSONS_PER_HOUSEHOLD
 
@@ -26,7 +29,8 @@ HeatDemandResult = namedtuple(
     ["time_steps", "total_kw", "heating_kw", "warmwater_kw", "max_kw", "supply_temp", "return_temp", "air_temp"],
 )
 
-HeatDemandOutcome = namedtuple("HeatDemandOutcome", ["results", "combined_data", "json_path", "save_error"])
+#: ``notes``: German notes on the inputs for the user (P_max without effect or implausible)
+HeatDemandOutcome = namedtuple("HeatDemandOutcome", ["results", "combined_data", "json_path", "save_error", "notes"])
 
 
 def calculate_heat_demand(
@@ -150,11 +154,12 @@ def compute_and_save_heat_demand(
     :type json_path: str
     :param climate_zone: VDI 4655 climate zone of the project
     :param persons_per_household: VDI 4655 persons per household of the project
-    :return: Results, combined data, the JSON path and the save error message (or ``None``)
+    :return: Results, combined data, the JSON path, the save error message (or ``None``) and notes
     :rtype: HeatDemandOutcome
     """
     data = data.reset_index(drop=True)
     profiles = calculate_heat_demand(data, try_filename, year, climate_zone, persons_per_household)
+    notes = design_load_notes(data, profiles.heating_kw * 1000)
     results = format_heat_demand_results(profiles, data)
     combined_data = combine_data_with_results(data, results)
     try:
@@ -162,7 +167,7 @@ def compute_and_save_heat_demand(
         save_error = None
     except Exception as e:
         save_error = f"Fehler beim Speichern der Ergebnisse: {e}"
-    return HeatDemandOutcome(results, combined_data, json_path, save_error)
+    return HeatDemandOutcome(results, combined_data, json_path, save_error, notes)
 
 
 class HeatDemandThread(QThread):

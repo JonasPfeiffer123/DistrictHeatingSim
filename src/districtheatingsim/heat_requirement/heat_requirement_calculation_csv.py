@@ -8,6 +8,7 @@ of building portfolios with temperature curves for district heating design.
 """
 
 import logging
+import math
 
 import numpy as np
 import pandas as pd
@@ -24,6 +25,117 @@ VDI4655_BUILDING_TYPES = frozenset({"EFH", "MFH"})
 BDEW_BUILDING_TYPES = frozenset(
     {"HEF", "HMF", "GKO", "GHA", "GMK", "GBD", "GBH", "GWA", "GGA", "GBA", "GGB", "GPD", "GMF", "GHD"}
 )
+
+#: Plausible full-load hours of the space heating (heating energy / P_max) [h/a]. Rule of thumb, no
+#: standard: the BDEW profiles without P_max have about 2900-3400 h.
+HEATING_FULL_LOAD_HOURS_MIN = 1000.0
+HEATING_FULL_LOAD_HOURS_MAX = 4000.0
+
+
+def _building_label(data: pd.DataFrame, position: int) -> str:
+    """``'Gebäude 3 (Markt 1)'``: row number as in the building table, address if there is one."""
+    address = data["Adresse"].iloc[position] if "Adresse" in data.columns else None
+    address = "" if address is None or pd.isna(address) else str(address).strip()
+    return f"Gebäude {position + 1} ({address})" if address else f"Gebäude {position + 1}"
+
+
+def _format_kw(value: float) -> str:
+    return f"{value:.1f}".replace(".", ",") + " kW"
+
+
+def _read_design_load(data: pd.DataFrame, position: int) -> float | None:
+    """
+    ``P_max`` of a building [kW]: the design heat load (DIN EN 12831), without hot water.
+
+    :return: The value, or ``None`` if the column is missing, the cell is empty or 0
+    :raises ValueError: If the value is negative or no number (German message without the building)
+    """
+    if "P_max" not in data.columns:
+        return None
+    raw = data["P_max"].iloc[position]
+    if raw is None or pd.isna(raw) or str(raw).strip().lower() in ("", "none", "nan"):
+        return None
+    try:
+        value = float(raw)
+    except ValueError:
+        value = math.nan
+    if not math.isfinite(value):
+        raise ValueError(f"P_max „{raw}“ ist keine Zahl.")
+    if value < 0:
+        raise ValueError(f"P_max darf nicht negativ sein ({_format_kw(value)}).")
+    return value or None
+
+
+def _explain_design_load_error(
+    error: ValueError, design_load_kW: float, annual_heat_kWh: float, dhw_share: float
+) -> str | None:
+    """German reason why pyslpheat cannot meet ``P_max``, or ``None`` if the error has another cause."""
+    text = str(error)
+    if "below the minimum" in text:
+        mean_kW = annual_heat_kWh * (1 - dhw_share) / 8760 if 0 <= dhw_share <= 1 else annual_heat_kWh / 8760
+        return (
+            f"P_max = {_format_kw(design_load_kW)} ist zu klein für den Wärmebedarf von {annual_heat_kWh:.0f} kWh/a "
+            f"(im Jahresmittel {_format_kw(mean_kW)})."
+        )
+    if "exceeds the maximum" in text:
+        return f"P_max = {_format_kw(design_load_kW)} ist zu groß für den Wärmebedarf von {annual_heat_kWh:.0f} kWh/a."
+    if "dhw_share=1" in text:
+        return "P_max ist eine Heizlast, bei einem WW_Anteil von 1 gibt es aber keine Raumheizung."
+    if "h_T_heating at design_temperature" in text:
+        return "Bei der Normaußentemperatur wird nicht geheizt. Heizgrenztemperatur und Normaußentemperatur prüfen."
+    return None
+
+
+def design_load_notes(data: pd.DataFrame, heating_heat_W: np.ndarray, calc_method: str = "Datensatz") -> list[str]:
+    """
+    German notes on ``P_max`` values that have no effect or do not fit the annual heat demand.
+
+    :param data: Building data the profiles were calculated from
+    :type data: pd.DataFrame
+    :param heating_heat_W: Hourly space heating of every building [W] (from :func:`generate_profiles_from_csv`)
+    :type heating_heat_W: np.ndarray
+    :param calc_method: Calculation method of the profiles
+    :type calc_method: str
+    :return: One note for a VDI 4655 portfolio with ``P_max``; for BDEW one per building whose full-load
+             hours of the space heating are outside ``HEATING_FULL_LOAD_HOURS_MIN`` … ``_MAX``
+    :rtype: list[str]
+    """
+    if "P_max" not in data.columns:
+        return []
+
+    if resolve_calculation_method(data["Gebäudetyp"].values, calc_method) == "VDI4655":
+        given = []
+        for position in range(len(data)):
+            try:
+                is_given = _read_design_load(data, position) is not None
+            except ValueError:  # invalid, but not used either
+                is_given = True
+            if is_given:
+                given.append(_building_label(data, position))
+        if not given:
+            return []
+        listed = ", ".join(given[:5]) + (f" und {len(given) - 5} weitere" if len(given) > 5 else "")
+        return [f"P_max wirkt nur bei BDEW-Profilen und wurde bei VDI 4655 nicht berücksichtigt: {listed}."]
+
+    notes = []
+    for position in range(len(data)):
+        design_load_kW = _read_design_load(data, position)
+        heating_kWh = float(np.sum(heating_heat_W[position])) / 1000
+        if design_load_kW is None or heating_kWh <= 0:
+            continue
+        hours = heating_kWh / design_load_kW
+        if hours < HEATING_FULL_LOAD_HOURS_MIN:
+            reason = "sehr groß"
+        elif hours > HEATING_FULL_LOAD_HOURS_MAX:
+            reason = "sehr klein"
+        else:
+            continue
+        notes.append(
+            f"{_building_label(data, position)}: P_max = {_format_kw(design_load_kW)} ist {reason} für den "
+            f"Wärmebedarf ({hours:.0f} Vollbenutzungsstunden der Heizung, üblich sind etwa "
+            f"{HEATING_FULL_LOAD_HOURS_MIN:.0f} bis {HEATING_FULL_LOAD_HOURS_MAX:.0f})."
+        )
+    return notes
 
 
 def resolve_calculation_method(building_types, calc_method: str) -> str:
@@ -158,7 +270,8 @@ def generate_profiles_from_csv(
              supply_temp, return_temp, air_temp)
     :rtype: Tuple[np.ndarray, ...]
     :raises KeyError: If required CSV columns are missing
-    :raises ValueError: If data types are invalid
+    :raises ValueError: If data types are invalid, or ``P_max`` cannot be met with the annual heat
+        demand (one German message naming all buildings concerned)
     :raises FileNotFoundError: If TRY file not found
 
     .. note::
@@ -168,6 +281,11 @@ def generate_profiles_from_csv(
         summed to hourly values like BDEW, so every profile has one value per hour.
         Optional BDEW columns (Heizgrenztemperatur, Heizexponent, P_max) are read
         per building if present; missing values fall back to pyslpheat defaults.
+
+        ``P_max`` is the design heat load [kW] (DIN EN 12831): space heating without hot water, as
+        daily mean at ``Normaußentemperatur``. The annual demand is kept, the hourly peak is usually
+        higher than ``P_max``. Empty or 0 means not given; it is ignored for buildings without demand
+        and by VDI 4655 (see :func:`design_load_notes`).
     """
     # Fail up front with one clear message naming every missing required column,
     # instead of an opaque KeyError deep in the calculation (BACKLOG D4 step 4).
@@ -195,6 +313,7 @@ def generate_profiles_from_csv(
     warmwater_heat_W = []
     max_heat_requirement_W = []
     yearly_time_steps = None
+    design_load_problems = []
 
     # One method for the whole portfolio — VDI 4655 and BDEW are never mixed (BACKLOG C42)
     current_calc_method = resolve_calculation_method(data["Gebäudetyp"].values, calc_method)
@@ -253,26 +372,48 @@ def generate_profiles_from_csv(
                 if "Heizexponent" in data.columns and pd.notna(data.at[idx, "Heizexponent"])
                 else 1.0
             )
-            peak_design_kw = (
-                float(data.at[idx, "P_max"])
-                if "P_max" in data.columns
-                and pd.notna(data.at[idx, "P_max"])
-                and str(data.at[idx, "P_max"]).strip() not in ("", "None")
-                else None
-            )
+            # Design heat load; not for a zero-demand building: no profile with 1 kWh/a can meet it
+            design_load_kW = None
+            design_temperature = None
+            if not zero_demand:
+                try:
+                    design_load_kW = _read_design_load(data, idx)
+                except ValueError as e:
+                    design_load_problems.append(f"{_building_label(data, idx)}: {e}")
+                    continue
+            if design_load_kW is not None:
+                design_temperature = float(data.at[idx, "Normaußentemperatur"])
+                if not math.isfinite(design_temperature):
+                    design_load_problems.append(
+                        f"{_building_label(data, idx)}: P_max braucht eine Normaußentemperatur."
+                    )
+                    continue
 
             # Calculate BDEW profiles via pyslpheat (1 kWh placeholder for a zero-demand building).
-            df_bdew = bdew_calculate(
-                annual_heat_kWh=(1.0 if zero_demand else YEU),
-                profile_type=current_building_type,
-                subtype=current_subtype,
-                TRY_file_path=TRY,
-                year=year,
-                dhw_share=current_ww_demand,
-                heating_limit_temp=heating_limit_temp,
-                heating_exponent=heating_exponent,
-                peak_design_kW=peak_design_kw,
-            )
+            try:
+                df_bdew = bdew_calculate(
+                    annual_heat_kWh=(1.0 if zero_demand else YEU),
+                    profile_type=current_building_type,
+                    subtype=current_subtype,
+                    TRY_file_path=TRY,
+                    year=year,
+                    dhw_share=current_ww_demand,
+                    heating_limit_temp=heating_limit_temp,
+                    heating_exponent=heating_exponent,
+                    peak_design_kW=design_load_kW,
+                    design_temperature=design_temperature,
+                )
+            except ValueError as e:
+                reason = (
+                    _explain_design_load_error(e, design_load_kW, YEU, current_ww_demand)
+                    if design_load_kW is not None
+                    else None
+                )
+                if reason is None:
+                    raise
+                # Go on, so that one message names every building concerned
+                design_load_problems.append(f"{_building_label(data, idx)}: {reason}")
+                continue
             yearly_time_steps = df_bdew.index.values
             hourly_heat_demand_total_kW = df_bdew["Q_total_kWh"].values
             hourly_heat_demand_heating_kW = df_bdew["Q_heat_kWh"].values
@@ -295,6 +436,16 @@ def generate_profiles_from_csv(
         heating_heat_W.append(hourly_heat_demand_heating_kW * 1000)
         warmwater_heat_W.append(hourly_heat_demand_warmwater_kW * 1000)
         max_heat_requirement_W.append(np.max(hourly_heat_demand_total_kW * 1000))
+
+    if design_load_problems:
+        listed = design_load_problems[:15]
+        if len(design_load_problems) > len(listed):
+            listed.append(f"… und {len(design_load_problems) - len(listed)} weitere.")
+        raise ValueError(
+            "P_max (Heizlast ohne Warmwasser bei Normaußentemperatur) passt nicht zu den Gebäudedaten:\n\n"
+            + "\n".join(listed)
+            + "\n\nWerte in der Gebäudetabelle korrigieren oder P_max leer lassen."
+        )
 
     # Convert lists to numpy arrays for efficient processing
     total_heat_W = np.array(total_heat_W)

@@ -138,6 +138,18 @@ class TestBuildingPresenterWorker:
         kind, title, text = presenter.messages[0]
         assert (kind, title) == ("info", "Erfolg") and "abgeschlossen" in text
 
+    def test_notes_on_p_max_are_shown(self, qtbot, presenter, buildings):
+        table = buildings.head(2).copy()
+        table["P_max"] = [table["Wärmebedarf"].iloc[0] / 500, None]  # about 400 full-load hours
+        presenter.view.populate_table(table)
+        presenter.calculate_heat_demand()
+        _wait_for_worker(qtbot, presenter)
+
+        ((kind, title, text),) = presenter.messages
+        assert (kind, title) == ("info", "Erfolg")
+        assert f"Gebäude 1 ({table['Adresse'].iloc[0]}): P_max" in text and "sehr groß" in text
+        assert "Gebäude 2" not in text
+
     def test_project_change_during_run_discards_results(self, qtbot, presenter):
         json_path = Path(presenter.model.json_path)
         presenter.calculate_heat_demand()
