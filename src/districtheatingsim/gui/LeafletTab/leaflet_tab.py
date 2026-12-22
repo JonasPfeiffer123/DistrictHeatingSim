@@ -12,7 +12,6 @@ import json
 import logging
 import os
 import sys
-import tempfile
 import traceback
 
 import geopandas as gpd
@@ -69,7 +68,7 @@ class GeoJsonReceiver(QObject):
     """
 
     coordinate_picked = pyqtSignal(float, float)
-    polygon_drawn = pyqtSignal(dict)
+    polygon_drawn = pyqtSignal(object)
     polygon_ready = pyqtSignal()
 
     def __init__(self, base_path=""):
@@ -334,7 +333,7 @@ class VisualizationPresenter(QObject):
     Presenter mediating between model and view for map visualization.
     """
 
-    layers_imported = pyqtSignal(dict)
+    layers_imported = pyqtSignal(object)
 
     def __init__(self, model, view, folder_manager, data_manager, config_manager):
         """
@@ -1144,20 +1143,6 @@ class VisualizationTabView(QWidget):
 
         # Füge das WebView in das Layout ein
         self.main_layout.addWidget(self.web_view)
-
-    def update_map_view(self, map_obj):
-        """
-        Update map view with new data.
-
-        :param map_obj: Map object to display
-        :type map_obj: object
-        """
-        # Verwende eine temporäre Datei für die HTML-Karte, falls es notwendig ist
-        with tempfile.NamedTemporaryFile(suffix=".html", delete=False) as temp_file:
-            temp_file_path = temp_file.name
-            map_obj.save(temp_file_path)
-
-        self.web_view.load(QUrl.fromLocalFile(temp_file_path))
 
     def set_base_path(self, base_path):
         """

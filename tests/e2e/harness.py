@@ -274,7 +274,7 @@ def find_top(class_name):
 
 
 def run_js(web_view, script, timeout=10):
-    """Run JavaScript in a web view and return its result."""
+    """Run JavaScript in a web view and return its result (a string, number or boolean; no arrays/objects)."""
     result = {}
     web_view.page().runJavaScript(script, lambda value: result.setdefault("value", value))
     wait_until(lambda: "value" in result, timeout, "javascript")
@@ -283,8 +283,11 @@ def run_js(web_view, script, timeout=10):
 
 def map_layer_names(web_view):
     """Names in the map's layer list (one entry per loaded layer)."""
-    script = "Array.from(document.querySelectorAll('#layerList li.layer-item .layer-name')).map(e => e.textContent)"
-    return run_js(web_view, script) or []
+    script = (
+        "JSON.stringify(Array.from(document.querySelectorAll('#layerList li.layer-item .layer-name'))"
+        ".map(e => e.textContent))"
+    )
+    return json.loads(run_js(web_view, script) or "[]")
 
 
 def map_fit_all(web_view, osm_tiles=True):

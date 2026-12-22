@@ -61,7 +61,7 @@ class ProjectExplorer(QWidget):
     for comparison analysis.
     """
 
-    variants_changed = pyqtSignal(list)  # Signal emitted when variant selection changes
+    variants_changed = pyqtSignal(object)  # Signal emitted when variant selection changes
 
     def __init__(self, folder_manager, config_manager, parent=None):
         super().__init__(parent)

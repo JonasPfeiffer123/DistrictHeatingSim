@@ -41,7 +41,7 @@ class LayerGenerationDialog(QDialog):
     Dialog for generating layers for heat network visualization.
     """
 
-    accepted_inputs = pyqtSignal(dict)
+    accepted_inputs = pyqtSignal(object)
     request_map_coordinate = pyqtSignal()
 
     def __init__(self, base_path, config_manager, parent=None, project_crs: str = "EPSG:25833"):
